@@ -221,6 +221,15 @@ The deterministic checks in `backend/services/static_analysis.py` use Python’s
 | `STAT005` | Route handlers without a visible authentication or authorization check. |
 | `STAT006` | Untrusted data interpolated into an LLM prompt without a recognized wrapper. |
 
+## Design Decisions & Challenges
+
+- **AST-aware chunks:** Full-repository indexing keeps function, method, and class boundaries, carries import/class context, and expands PR hunks to enclosing syntax nodes; fixed line windows can split a symbol or lose its enclosing class/import context; AST caller/callee lookup separately preserves exact symbol relationships. Unknown file types still use a line-based fallback, and large nodes can be split by the chunker.
+- **Code embeddings and cache identity:** The active service uses `voyage-code-4` at 1024 dimensions because repository code is the retrieval target; it has no OpenAI/Gemini embedding fallback, despite legacy `OPENAI_*` compatibility settings and a `GEMINI_API_KEY` setting. `CHUNKER_VERSION=ast-v1` and `EMBEDDING_CONFIG_VERSION=dim-1024-v1` are part of ingestion cache identity, so changing chunking or embedding configuration can invalidate reuse.
+- **Voyage rate limits:** `VOYAGE_RPM_LIMIT=3`, `VOYAGE_TPM_LIMIT=10000`, and `VOYAGE_MAX_RETRIES=6` configure a sliding-window limiter and retry count. Uncached inputs are split into batches of at most 128 items and 85% of the token limit; network errors and HTTP 429/5xx responses get exponential backoff with jitter and `Retry-After` support. Pacing protects low-tier quotas, but a large scan can take time and still fails after retries are exhausted.
+- **Hybrid retrieval:** Exact AST caller/callee lookup is combined with pgvector cosine search and PostgreSQL full-text search; Reciprocal Rank Fusion combines the semantic and lexical rankings. This helps exact symbol names that semantic similarity alone may rank poorly. Review retrieval returns at most 8 references per batch to bound prompt context; the separate retrieval benchmark reports Recall@8 and Precision@8.
+- **Deterministic checks before model review:** ``STAT001-STAT006` run Python-AST checks on changed `.py` files before LLM reasoning, with no model tokens; the implementation describes under 10 ms per PR as its target, not a guaranteed timing. The rules provide direct evidence for common patterns, while their syntax and Python-only scope mean they cannot establish that code is safe.
+- **Tuning and operational trade-offs:** The reported 40-file audit went from 20 total flags to 2 after tuning, including `STAT003` dropping from 17 to 0; the raw audit output is not checked in. The security agent validates model schemas and retries once for a top-level schema failure, otherwise raising `SecurityReviewFailedError`; duplicate findings still hurt measured precision, and saved runs identify graph/model work as the main latency component (`graph_ms` is logged per batch).
+
 ## Security and current limits
 
 - Webhooks use HMAC-SHA256 verification and constant-time signature comparison.
