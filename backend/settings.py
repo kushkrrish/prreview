@@ -12,6 +12,11 @@ EnvironmentName = Literal["development", "dev", "staging", "production", "prod"]
 class Settings(BaseSettings):
     """Runtime settings loaded from environment variables and an optional .env file."""
 
+    @property
+    def EMBEDDING_DIMENSIONS(self) -> int:
+        """Compatibility alias for the configured embedding width."""
+        return self.OPENAI_EMBEDDING_DIMENSIONS
+
     ENVIRONMENT: EnvironmentName = Field(
         default="development",
         description="Deployment environment: development/dev, staging, or production/prod.",
@@ -19,6 +24,19 @@ class Settings(BaseSettings):
     DATABASE_URL: str = Field(
         description="Postgres connection URL, including SSL mode in production."
     )
+    # --- Voyage AI Embeddings (Primary) ---
+    VOYAGE_API_KEY: str | None = None
+    VOYAGE_EMBEDDING_MODEL: str = "voyage-code-4"
+
+    # Single source of truth for PostgreSQL Vector(N) & Voyage output_dimension
+    # Valid values for voyage-code-4: 256, 512, 1024 (default), 2048
+    EMBEDDING_DIMENSIONS: int = 1024
+    VOYAGE_RPM_LIMIT: int = 3       # Matches your current Voyage dashboard limit (bump to 2000 after adding billing)
+    VOYAGE_TPM_LIMIT: int = 10_000  # Matches your current 10,000 TPM limit
+    VOYAGE_MAX_RETRIES: int = 6
+    # --- Versioning strings for FileIngestion cache invalidation ---
+    CHUNKER_VERSION: str = "ast-v1"
+    EMBEDDING_CONFIG_VERSION: str = "dim-1024-v1"
     GEMINI_API_KEY: str = Field(
         description="Google Gemini API key for the primary embedding provider."
     )
@@ -63,23 +81,15 @@ class Settings(BaseSettings):
         gt=0,
         description="Embedding dimensionality stored in pgvector. Must match Vector(N) in models.py.",
     )
-    OPENAI_REVIEW_MODEL: str = Field(
-        default="gpt-4.1-mini",
-        description="OpenAI model used by specialist PR review agents.",
-    )
-    GEMINI_REVIEW_MODEL: str = Field(
-        default="gemini-3.6-flash",
-        description="Gemini fallback model used when the OpenAI review request is unavailable.",
-    )
-    GEMINI_MAX_INPUT_TOKENS: int = Field(
-        default=100_000,
-        gt=0,
-        description="Maximum estimated input tokens allowed for the larger-context fallback.",
-    )
     GITHUB_APP_ID: int = Field(
         default=0,
         ge=0,
         description="Numeric GitHub App ID used to mint installation access tokens.",
+    )
+    EVAL_GITHUB_INSTALLATION_ID: int | None = Field(
+        default=None,
+        gt=0,
+        description="GitHub App installation id used by the offline evaluation runner.",
     )
     GITHUB_WEBHOOK_SECRET: str = Field(
         default="not-configured-yet",
@@ -114,7 +124,8 @@ class Settings(BaseSettings):
         case_sensitive=True,
         extra="ignore",
     )
-
+    OPENROUTER_MAX_INPUT_TOKENS: int = 100_000  # adjust to whatever ceiling makes sense for your models
+    MIN_CONFIDENCE_TO_POST: float = 0.6
     @field_validator("DATABASE_URL")
     @classmethod
     def validate_database_url(cls, value: str) -> str:

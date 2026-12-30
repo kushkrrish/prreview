@@ -1,6 +1,6 @@
 """SQLAlchemy models and shared model enums."""
 
-from backend.models.base import AgentEvent, Base, CodeChunk, Finding, PR
+from backend.models.base import AgentEvent, Base, CodeChunk, FileIngestion, Finding, PR
 from backend.models.enums import (
     DOCS_CATEGORIES,
     QUALITY_CATEGORIES,
@@ -18,6 +18,7 @@ __all__ = [
     "Base",
     "CodeChunk",
     "DOCS_CATEGORIES",
+    "FileIngestion",
     "Finding",
     "HITLDecision",
     "PR",

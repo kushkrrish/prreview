@@ -23,9 +23,22 @@ def finding() -> Finding:
 class FakePullRequest:
     def __init__(self):
         self.created = []
+        self.existing_comments = []
 
     def get_review_comments(self):
-        return []
+        return self.existing_comments
+
+    def get_files(self):
+        changed_file = type(
+            "ChangedFile",
+            (),
+            {
+                "filename": "api/run.py",
+                "patch": "@@ -17,1 +17,2 @@\n context\n+new line",
+                "status": "modified",
+            },
+        )()
+        return [changed_file]
 
     def create_review_comment(self, **kwargs):
         self.created.append(kwargs)
@@ -42,12 +55,39 @@ class GitHubCommentTests(unittest.TestCase):
     @patch("backend.integrations.github_client._get_installation_client")
     def test_publishes_an_inline_comment_on_reviewed_commit(self, get_client):
         pull_request = FakePullRequest()
-        get_client.return_value.get_repo.return_value.get_pull.return_value = pull_request
+        repo = get_client.return_value.get_repo.return_value
+        repo.get_pull.return_value = pull_request
+        commit = object()
+        repo.get_commit.return_value = commit
 
         published = publish_pr_review_comments(4, "acme/api", 8, "head-sha", [finding()])
 
         self.assertEqual(published, 1)
-        self.assertEqual(pull_request.created[0]["commit"], "head-sha")
+        self.assertIs(pull_request.created[0]["commit"], commit)
+        repo.get_commit.assert_called_once_with("head-sha")
+
+    @patch("backend.integrations.github_client._get_installation_client")
+    def test_existing_comment_without_line_attribute_is_handled(self, get_client):
+        pull_request = FakePullRequest()
+        pull_request.existing_comments = [
+            type(
+                "ExistingComment",
+                (),
+                {
+                    "commit_id": "old-head",
+                    "path": "api/run.py",
+                    "original_line": 18,
+                    "body": "Existing comment",
+                },
+            )()
+        ]
+        repo = get_client.return_value.get_repo.return_value
+        repo.get_pull.return_value = pull_request
+        repo.get_commit.return_value = object()
+
+        published = publish_pr_review_comments(4, "acme/api", 8, "head-sha", [finding()])
+
+        self.assertEqual(published, 1)
         self.assertEqual(pull_request.created[0]["path"], "api/run.py")
         self.assertEqual(pull_request.created[0]["line"], 18)
         self.assertEqual(pull_request.created[0]["side"], "RIGHT")

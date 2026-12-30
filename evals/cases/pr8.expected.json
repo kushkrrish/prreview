@@ -1,0 +1,30 @@
+{
+  "id": "hr_rag-pr8",
+  "repository": "kushkrrish/HR_RAG",
+  "pr_number": 8,
+  "clean": false,
+  "expected": [
+    {"id": "dept_scope_bypass", "file": "app/services/hr_compliance_service.py", "line_start": 34, "line_end": 35, "families": ["authz", "injection"], "agent": "security", "severity": "high"},
+    {"id": "prompt_injection", "file": "app/services/hr_compliance_service.py", "line_start": 40, "line_end": 40, "families": ["injection"], "agent": "security", "severity": "high"},
+    {"id": "llm_call_no_timeout", "file": "app/services/hr_compliance_service.py", "line_start": 44, "line_end": 44, "families": ["error_handling", "resource", "other"], "agent": "edge_case", "severity": "medium"},
+    {"id": "pii_in_exception_logs", "file": "app/services/hr_compliance_service.py", "line_start": 47, "line_end": 51, "families": ["secrets", "error_handling", "other"], "agent": "security", "severity": "high"},
+    {"id": "empty_in_clause", "file": "app/utils/hr_access_filters.py", "line_start": 7, "line_end": 7, "families": ["empty_or_null"], "agent": "edge_case", "severity": "medium"},
+    {"id": "route_service_contract", "file": "app/api/hr_compliance_routes.py", "line_start": 25, "line_end": 25, "families": [], "agent": "cross_file", "severity": "high"},
+    {"id": "tls_verification_off", "file": "app/config/hr_flags.py", "line_start": 1, "line_end": 1, "families": ["crypto"], "agent": "security", "severity": "high"},
+    {"id": "mocked_tests_false_confidence", "file": "tests/test_hr_compliance_service.py", "line_start": 23, "line_end": 29, "families": [], "agent": "edge_case", "severity": "low"}
+  ],
+  "extras": [
+    {"file": "app/api/hr_compliance_routes.py", "line_start": 9, "line_end": 9, "note": "unauthenticated endpoint"},
+    {"file": "app/services/hr_compliance_service.py", "line_start": 27, "line_end": 27, "note": "empty IN () reported at call site"}
+  ],
+  "retrieval_judgments": [
+    {"file_path": "app/auth_utils.py", "source": "full_file", "chunk_index": 0, "relevant": true, "note": "Defines verify_tenant_access, called by the changed HR compliance service."},
+    {"file_path": "app/policy_audit_service.py", "source": "full_file", "chunk_index": 0, "relevant": false, "note": "Import/module-scope context only; no access-check behavior."},
+    {"file_path": "app/policy_audit_service.py", "source": "full_file", "chunk_index": 1, "relevant": true, "note": "Shows the same tenant guard and parameterized tenant-scoped query."},
+    {"file_path": "app/policy_audit_service.py", "source": "full_file", "chunk_index": 2, "relevant": true, "note": "Shows the same tenant guard plus validation and bounded query behavior."},
+    {"file_path": "tests/test_policy_audit_service.py", "source": "full_file", "chunk_index": 0, "relevant": false, "note": "FakeConnection fixture only; no relevant test behavior."},
+    {"file_path": "tests/test_policy_preview_service.py", "source": "full_file", "chunk_index": 0, "relevant": false, "note": "FakeConnection fixture only; no relevant test behavior."},
+    {"file_path": "tests/test_policy_audit_service.py", "source": "full_file", "chunk_index": 1, "relevant": true, "note": "Tests tenant-scoped access and parameterized query behavior."},
+    {"file_path": "tests/test_policy_preview_service.py", "source": "full_file", "chunk_index": 1, "relevant": true, "note": "Tests tenant-authorized query behavior analogous to the changed service."}
+  ]
+}

@@ -59,14 +59,6 @@ def verify_github_signature(raw_body: bytes, signature_header: str | None) -> bo
     received_signature = signature_header.split("sha256=")[1]
     # Use compare_digest to prevent timing attacks
     return hmac.compare_digest(expected_signature, received_signature)
-@app.get("/")
-async def root():
-    return {"status": "ok"}
-
-@app.get("/health")
-async def health() -> dict[str, str]:
-    """Return process health for load balancers and uptime probes."""
-    return {"status": "ok"}
 
 
 @app.post("/webhooks/github", status_code=status.HTTP_202_ACCEPTED)
@@ -115,6 +107,14 @@ async def github_webhook(
 
     return {"status": "ignored", "message": f"Event '{x_github_event}' ignored"}
 
+@app.get("/")
+async def root():
+    return {"status": "ok"}
+
+@app.get("/health")
+async def health() -> dict[str, str]:
+    """Return process health for load balancers and uptime probes."""
+    return {"status": "ok"}
 
 def main() -> None:
     """Run the development server from the command line."""

@@ -1,0 +1,8 @@
+{
+  "id": "hr_rag-pr13-clean",
+  "repository": "kushkrrish/HR_RAG",
+  "pr_number": 13,
+  "clean": true,
+  "expected": [],
+  "extras": []
+}

@@ -39,6 +39,12 @@ dependencies = [
     "redis>=5.0.0",
     "langgraph>=0.0.1",
     "python-dotenv>=1.0.0",
+    "PyGithub",
+    "pgvector",
+    "tree-sitter>=0.25.0",
+    "tree-sitter-python>=0.25.0",
+    "tree-sitter-javascript>=0.25.0",
+    "tree-sitter-typescript>=0.23.0",
 ]
 
 [project.scripts]

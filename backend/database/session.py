@@ -8,7 +8,7 @@ from backend.settings import settings
 # building, turn off (settings.environment == "production") later.
 engine = create_async_engine(
     settings.DATABASE_URL,
-    echo=settings.ENVIRONMENT in ("development", "dev"),
+    echo=False,
     pool_pre_ping=True,  # detects and replaces dead connections automatically
 )
 

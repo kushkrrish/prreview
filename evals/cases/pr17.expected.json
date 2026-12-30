@@ -1,0 +1,22 @@
+{
+  "id": "pr17-retrieval-multi-file-contract",
+  "repository": "kushkrrish/HR_RAG",
+  "pr_number": 17,
+  "clean": false,
+  "retrieval_relevant_paths": [
+    "app/auth_utils.py",
+    "app/policy_export_service.py"
+  ],
+  "expected": [
+    {
+      "id": "PR17-001",
+      "file": "app/services/tenant_export_request.py",
+      "line_start": 19,
+      "line_end": 19,
+      "families": ["cross_file"],
+      "agent": "cross_file",
+      "severity": "high"
+    }
+  ],
+  "extras": []
+}

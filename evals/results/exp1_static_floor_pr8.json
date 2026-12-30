@@ -1,0 +1,356 @@
+{
+  "always_missed": [
+    "mocked_tests_false_confidence"
+  ],
+  "case_id": "hr_rag-pr8",
+  "consistency": 0.45396825396825397,
+  "duplicates_per_run": 0.3333333333333333,
+  "false_positive_examples": [
+    {
+      "category": "empty_or_null",
+      "file_path": "app/services/hr_compliance_service.py",
+      "line_end": 7,
+      "line_start": 5,
+      "summary": "build_employee_filter fails on empty employee_ids"
+    }
+  ],
+  "false_positives_per_run": 0.3333333333333333,
+  "flaky": [
+    "dept_scope_bypass",
+    "prompt_injection",
+    "llm_call_no_timeout",
+    "pii_in_exception_logs",
+    "empty_in_clause"
+  ],
+  "head_sha": "68e6924004d4441a280d9826f11ffbbde5310aff",
+  "lenient_recall": 0.5416666666666666,
+  "modes": {
+    "indexed": {
+      "always_missed": [
+        "mocked_tests_false_confidence"
+      ],
+      "case_id": "hr_rag-pr8",
+      "consistency": 0.45396825396825397,
+      "duplicates_per_run": 0.3333333333333333,
+      "false_positive_examples": [
+        {
+          "category": "empty_or_null",
+          "file_path": "app/services/hr_compliance_service.py",
+          "line_end": 7,
+          "line_start": 5,
+          "summary": "build_employee_filter fails on empty employee_ids"
+        }
+      ],
+      "false_positives_per_run": 0.3333333333333333,
+      "flaky": [
+        "dept_scope_bypass",
+        "prompt_injection",
+        "llm_call_no_timeout",
+        "pii_in_exception_logs",
+        "empty_in_clause"
+      ],
+      "lenient_recall": 0.5416666666666666,
+      "per_bug": {
+        "dept_scope_bypass": {
+          "found_rate": 0.6666666666666666,
+          "hit_rate": 0.6666666666666666
+        },
+        "empty_in_clause": {
+          "found_rate": 0.3333333333333333,
+          "hit_rate": 0.3333333333333333
+        },
+        "llm_call_no_timeout": {
+          "found_rate": 0.6666666666666666,
+          "hit_rate": 0.6666666666666666
+        },
+        "mocked_tests_false_confidence": {
+          "found_rate": 0.0,
+          "hit_rate": 0.0
+        },
+        "pii_in_exception_logs": {
+          "found_rate": 0.3333333333333333,
+          "hit_rate": 0.3333333333333333
+        },
+        "prompt_injection": {
+          "found_rate": 0.3333333333333333,
+          "hit_rate": 0.3333333333333333
+        },
+        "route_service_contract": {
+          "found_rate": 1.0,
+          "hit_rate": 1.0
+        },
+        "tls_verification_off": {
+          "found_rate": 1.0,
+          "hit_rate": 1.0
+        }
+      },
+      "precision": 0.888888888888889,
+      "retrieval": {
+        "candidate_chunks_per_run": 8.0,
+        "candidate_paths_union": [
+          "app/auth_utils.py",
+          "app/policy_audit_service.py",
+          "tests/test_policy_audit_service.py",
+          "tests/test_policy_preview_service.py"
+        ],
+        "relevance": {
+          "f1": null,
+          "mean_per_run": {
+            "f1": null,
+            "precision": null,
+            "recall": null
+          },
+          "precision": null,
+          "recall": null,
+          "relevant_paths": 0,
+          "relevant_retrieved": 0,
+          "retrieved_paths": 4
+        },
+        "relevance_note": "Add retrieval_relevant_paths to this case to calculate retrieval precision/recall.",
+        "selected_candidate_path_rate": 1.0,
+        "selected_chunks_per_run": 8.0,
+        "selected_reference_paths_union": [
+          "app/auth_utils.py",
+          "app/policy_audit_service.py",
+          "tests/test_policy_audit_service.py",
+          "tests/test_policy_preview_service.py"
+        ]
+      },
+      "run_scores": [
+        {
+          "accepted_extras": 0,
+          "bug_status": {
+            "dept_scope_bypass": "hit",
+            "empty_in_clause": "miss",
+            "llm_call_no_timeout": "hit",
+            "mocked_tests_false_confidence": "miss",
+            "pii_in_exception_logs": "miss",
+            "prompt_injection": "hit",
+            "route_service_contract": "hit",
+            "tls_verification_off": "hit"
+          },
+          "duplicates": 0,
+          "expected_total": 8,
+          "false_positive_examples": [
+            {
+              "category": "empty_or_null",
+              "file_path": "app/services/hr_compliance_service.py",
+              "line_end": 7,
+              "line_start": 5,
+              "summary": "build_employee_filter fails on empty employee_ids"
+            }
+          ],
+          "false_positives": 1,
+          "lenient_recall": 0.625,
+          "precision": 0.8333333333333334,
+          "strict_recall": 0.625,
+          "total_findings": 6
+        },
+        {
+          "accepted_extras": 0,
+          "bug_status": {
+            "dept_scope_bypass": "hit",
+            "empty_in_clause": "hit",
+            "llm_call_no_timeout": "miss",
+            "mocked_tests_false_confidence": "miss",
+            "pii_in_exception_logs": "hit",
+            "prompt_injection": "miss",
+            "route_service_contract": "hit",
+            "tls_verification_off": "hit"
+          },
+          "duplicates": 1,
+          "expected_total": 8,
+          "false_positive_examples": [],
+          "false_positives": 0,
+          "lenient_recall": 0.625,
+          "precision": 0.8333333333333334,
+          "strict_recall": 0.625,
+          "total_findings": 6
+        },
+        {
+          "accepted_extras": 2,
+          "bug_status": {
+            "dept_scope_bypass": "miss",
+            "empty_in_clause": "miss",
+            "llm_call_no_timeout": "hit",
+            "mocked_tests_false_confidence": "miss",
+            "pii_in_exception_logs": "miss",
+            "prompt_injection": "miss",
+            "route_service_contract": "hit",
+            "tls_verification_off": "hit"
+          },
+          "duplicates": 0,
+          "expected_total": 8,
+          "false_positive_examples": [],
+          "false_positives": 0,
+          "lenient_recall": 0.375,
+          "precision": 1.0,
+          "strict_recall": 0.375,
+          "total_findings": 5
+        }
+      ],
+      "runs": 3,
+      "strict_recall": 0.5416666666666666,
+      "timings_ms_average": {
+        "context": 3,
+        "cross_file": 4906,
+        "graph": 41875,
+        "retrieval": 186,
+        "static_analysis": 3,
+        "total": 46975
+      }
+    }
+  },
+  "per_bug": {
+    "dept_scope_bypass": {
+      "found_rate": 0.6666666666666666,
+      "hit_rate": 0.6666666666666666
+    },
+    "empty_in_clause": {
+      "found_rate": 0.3333333333333333,
+      "hit_rate": 0.3333333333333333
+    },
+    "llm_call_no_timeout": {
+      "found_rate": 0.6666666666666666,
+      "hit_rate": 0.6666666666666666
+    },
+    "mocked_tests_false_confidence": {
+      "found_rate": 0.0,
+      "hit_rate": 0.0
+    },
+    "pii_in_exception_logs": {
+      "found_rate": 0.3333333333333333,
+      "hit_rate": 0.3333333333333333
+    },
+    "prompt_injection": {
+      "found_rate": 0.3333333333333333,
+      "hit_rate": 0.3333333333333333
+    },
+    "route_service_contract": {
+      "found_rate": 1.0,
+      "hit_rate": 1.0
+    },
+    "tls_verification_off": {
+      "found_rate": 1.0,
+      "hit_rate": 1.0
+    }
+  },
+  "pr_number": 8,
+  "precision": 0.888888888888889,
+  "repository": "kushkrrish/HR_RAG",
+  "retrieval": {
+    "candidate_chunks_per_run": 8.0,
+    "candidate_paths_union": [
+      "app/auth_utils.py",
+      "app/policy_audit_service.py",
+      "tests/test_policy_audit_service.py",
+      "tests/test_policy_preview_service.py"
+    ],
+    "relevance": {
+      "f1": null,
+      "mean_per_run": {
+        "f1": null,
+        "precision": null,
+        "recall": null
+      },
+      "precision": null,
+      "recall": null,
+      "relevant_paths": 0,
+      "relevant_retrieved": 0,
+      "retrieved_paths": 4
+    },
+    "relevance_note": "Add retrieval_relevant_paths to this case to calculate retrieval precision/recall.",
+    "selected_candidate_path_rate": 1.0,
+    "selected_chunks_per_run": 8.0,
+    "selected_reference_paths_union": [
+      "app/auth_utils.py",
+      "app/policy_audit_service.py",
+      "tests/test_policy_audit_service.py",
+      "tests/test_policy_preview_service.py"
+    ]
+  },
+  "retrieval_mode": "indexed",
+  "run_scores": [
+    {
+      "accepted_extras": 0,
+      "bug_status": {
+        "dept_scope_bypass": "hit",
+        "empty_in_clause": "miss",
+        "llm_call_no_timeout": "hit",
+        "mocked_tests_false_confidence": "miss",
+        "pii_in_exception_logs": "miss",
+        "prompt_injection": "hit",
+        "route_service_contract": "hit",
+        "tls_verification_off": "hit"
+      },
+      "duplicates": 0,
+      "expected_total": 8,
+      "false_positive_examples": [
+        {
+          "category": "empty_or_null",
+          "file_path": "app/services/hr_compliance_service.py",
+          "line_end": 7,
+          "line_start": 5,
+          "summary": "build_employee_filter fails on empty employee_ids"
+        }
+      ],
+      "false_positives": 1,
+      "lenient_recall": 0.625,
+      "precision": 0.8333333333333334,
+      "strict_recall": 0.625,
+      "total_findings": 6
+    },
+    {
+      "accepted_extras": 0,
+      "bug_status": {
+        "dept_scope_bypass": "hit",
+        "empty_in_clause": "hit",
+        "llm_call_no_timeout": "miss",
+        "mocked_tests_false_confidence": "miss",
+        "pii_in_exception_logs": "hit",
+        "prompt_injection": "miss",
+        "route_service_contract": "hit",
+        "tls_verification_off": "hit"
+      },
+      "duplicates": 1,
+      "expected_total": 8,
+      "false_positive_examples": [],
+      "false_positives": 0,
+      "lenient_recall": 0.625,
+      "precision": 0.8333333333333334,
+      "strict_recall": 0.625,
+      "total_findings": 6
+    },
+    {
+      "accepted_extras": 2,
+      "bug_status": {
+        "dept_scope_bypass": "miss",
+        "empty_in_clause": "miss",
+        "llm_call_no_timeout": "hit",
+        "mocked_tests_false_confidence": "miss",
+        "pii_in_exception_logs": "miss",
+        "prompt_injection": "miss",
+        "route_service_contract": "hit",
+        "tls_verification_off": "hit"
+      },
+      "duplicates": 0,
+      "expected_total": 8,
+      "false_positive_examples": [],
+      "false_positives": 0,
+      "lenient_recall": 0.375,
+      "precision": 1.0,
+      "strict_recall": 0.375,
+      "total_findings": 5
+    }
+  ],
+  "runs": 3,
+  "strict_recall": 0.5416666666666666,
+  "timings_ms_average": {
+    "context": 3,
+    "cross_file": 4906,
+    "graph": 41875,
+    "retrieval": 186,
+    "static_analysis": 3,
+    "total": 46975
+  }
+}

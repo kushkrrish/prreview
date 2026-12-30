@@ -1,0 +1,20 @@
+{
+  "id": "pr16-retrieval-semantic-concept",
+  "repository": "kushkrrish/HR_RAG",
+  "pr_number": 16,
+  "clean": false,
+  "retrieval_relevant_paths": [
+    "app/auth_utils.py"
+  ],
+  "expected": [
+    {
+      "id": "PR16-001",
+      "file": "app/services/department_scope.py",
+      "line_start": 15,
+      "families": ["authz"],
+      "agent": "security",
+      "severity": "high"
+    }
+  ],
+  "extras": []
+}

@@ -1,0 +1,121 @@
+{
+  "batches": [
+    {
+      "batch": 1,
+      "candidate_count": 8,
+      "changed_paths": [
+        "app/policy_audit_service.py",
+        "tests/test_policy_audit_service.py"
+      ],
+      "selected_count": 8,
+      "selected_prompt_reference_count": 8
+    }
+  ],
+  "candidate_metrics": {
+    "judged_in_top_k": 8,
+    "judged_relevant_total": 5,
+    "k": 8,
+    "missed_judged_relevant": [],
+    "precision_at_k": 0.625,
+    "recall_of_judged_relevant_at_k": 1.0,
+    "relevant_in_top_k": 5,
+    "returned_chunks": 8,
+    "unjudged_in_top_k": 0
+  },
+  "case_id": "hr_rag-pr7",
+  "comments_posted": false,
+  "database_access": "read-only",
+  "head_sha": "d825f14ea1c227bd46b19fbbcab49e92f25ebfb3",
+  "judged_irrelevant_total": 3,
+  "judged_relevant_total": 5,
+  "judgment_scope_note": "Recall is measured only against manually judged chunks, not every relevant chunk in the repository index.",
+  "k": 8,
+  "pr_number": 7,
+  "ranked_candidates": [
+    {
+      "chars": 212,
+      "chunk_index": 0,
+      "file_path": "app/auth_utils.py",
+      "judgment": "relevant",
+      "note": "Defines the tenant access check used by the changed service.",
+      "similarity": 0.95,
+      "source": "full_file"
+    },
+    {
+      "chars": 654,
+      "chunk_index": 0,
+      "file_path": "app/policy_export_service.py",
+      "judgment": "relevant",
+      "note": "Shows how export labels are normalized into file names.",
+      "similarity": 0.95,
+      "source": "full_file"
+    },
+    {
+      "chars": 680,
+      "chunk_index": 1,
+      "file_path": "app/policy_export_service.py",
+      "judgment": "irrelevant",
+      "note": "Pagination validation is not used by the changed audit service.",
+      "similarity": 0.95,
+      "source": "full_file"
+    },
+    {
+      "chars": 758,
+      "chunk_index": 2,
+      "file_path": "app/policy_export_service.py",
+      "judgment": "relevant",
+      "note": "Shows tenant-specific export directory construction and path containment.",
+      "similarity": 0.95,
+      "source": "full_file"
+    },
+    {
+      "chars": 1915,
+      "chunk_index": 1,
+      "file_path": "tests/test_policy_preview_service.py",
+      "judgment": "relevant",
+      "note": "Tests analogous tenant-scoped query, export validation, JSON parsing, and empty-export handling.",
+      "similarity": 0.8643475679561278,
+      "source": "full_file"
+    },
+    {
+      "chars": 596,
+      "chunk_index": 0,
+      "file_path": "tests/test_policy_preview_service.py",
+      "judgment": "irrelevant",
+      "note": "FakeConnection fixture only; no behavior tests.",
+      "similarity": 0.8432244653104539,
+      "source": "full_file"
+    },
+    {
+      "chars": 1844,
+      "chunk_index": 2,
+      "file_path": "app/policy_preview_service.py",
+      "judgment": "relevant",
+      "note": "Shows JSON decoding, tenant-specific export validation, and empty-result handling for a related service.",
+      "similarity": 0.8116745754385613,
+      "source": "full_file"
+    },
+    {
+      "chars": 304,
+      "chunk_index": 2,
+      "file_path": "tests/test_policy_preview_service.py",
+      "judgment": "irrelevant",
+      "note": "Module imports and unittest entry point only.",
+      "similarity": 0.8116411577484826,
+      "source": "full_file"
+    }
+  ],
+  "repository": "kushkrrish/HR_RAG",
+  "review_agents_called": false,
+  "selected_context_metrics": {
+    "judged_in_top_k": 8,
+    "judged_relevant_total": 5,
+    "k": 8,
+    "missed_judged_relevant": [],
+    "precision_at_k": 0.625,
+    "recall_of_judged_relevant_at_k": 1.0,
+    "relevant_in_top_k": 5,
+    "returned_chunks": 8,
+    "unjudged_in_top_k": 0
+  }
+}

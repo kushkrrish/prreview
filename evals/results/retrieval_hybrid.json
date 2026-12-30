@@ -1,0 +1,103 @@
+{
+  "mode": "hybrid",
+  "top_k": 8,
+  "results": [
+    {
+      "label_status": "unlabeled",
+      "retrieved_count": 4,
+      "recall": null,
+      "precision": null,
+      "f1": null,
+      "mrr": null,
+      "noise_count": null,
+      "missed": [],
+      "retrieved": [
+        "app/auth_utils.py",
+        "app/policy_audit_service.py",
+        "tests/test_policy_audit_service.py",
+        "tests/test_policy_preview_service.py"
+      ],
+      "case_id": "hr_rag-pr8",
+      "pr_number": 8,
+      "repository": "kushkrrish/HR_RAG",
+      "mode": "hybrid",
+      "top_k": 8,
+      "latency_ms": 490.3
+    },
+    {
+      "label_status": "labeled",
+      "retrieved_count": 3,
+      "recall": 1.0,
+      "precision": 0.3333333333333333,
+      "f1": 0.5,
+      "mrr": 0.5,
+      "noise_count": 2,
+      "missed": [],
+      "retrieved": [
+        "app/policy_audit_service.py",
+        "app/policy_export_service.py",
+        "tests/test_policy_export_service.py"
+      ],
+      "case_id": "pr15-retrieval-exact-symbol",
+      "pr_number": 15,
+      "repository": "kushkrrish/HR_RAG",
+      "mode": "hybrid",
+      "top_k": 8,
+      "latency_ms": 1149.0
+    },
+    {
+      "label_status": "labeled",
+      "retrieved_count": 4,
+      "recall": 1.0,
+      "precision": 0.25,
+      "f1": 0.4,
+      "mrr": 1.0,
+      "noise_count": 3,
+      "missed": [],
+      "retrieved": [
+        "app/auth_utils.py",
+        "app/policy_audit_service.py",
+        "tests/test_policy_audit_service.py",
+        "app/policy_preview_service.py"
+      ],
+      "case_id": "pr16-retrieval-semantic-concept",
+      "pr_number": 16,
+      "repository": "kushkrrish/HR_RAG",
+      "mode": "hybrid",
+      "top_k": 8,
+      "latency_ms": 431.3
+    },
+    {
+      "label_status": "labeled",
+      "retrieved_count": 4,
+      "recall": 1.0,
+      "precision": 0.5,
+      "f1": 0.6666666666666666,
+      "mrr": 1.0,
+      "noise_count": 2,
+      "missed": [],
+      "retrieved": [
+        "app/auth_utils.py",
+        "app/policy_audit_service.py",
+        "app/policy_export_service.py",
+        "tests/test_policy_export_service.py"
+      ],
+      "case_id": "pr17-retrieval-multi-file-contract",
+      "pr_number": 17,
+      "repository": "kushkrrish/HR_RAG",
+      "mode": "hybrid",
+      "top_k": 8,
+      "latency_ms": 1159.8
+    }
+  ],
+  "summary": {
+    "labeled_positive_cases": 3,
+    "unlabeled_cases": 1,
+    "macro_average": {
+      "recall": 1.0,
+      "precision": 0.3611111111111111,
+      "f1": 0.5222222222222223,
+      "mrr": 0.8333333333333334
+    }
+  }
+}

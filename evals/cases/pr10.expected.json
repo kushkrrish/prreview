@@ -1,0 +1,27 @@
+{
+  "id": "pr10-auth-and-empty",
+  "repository": "kushkrrish/HR_RAG",
+  "pr_number": 10,
+  "clean": false,
+  "expected": [
+    {
+      "id": "missing_auth",
+      "file": "app/api/payroll_summary_routes.py",
+      "line_start": 6,
+      "line_end": 6,
+      "families": ["authz"],
+      "agent": "security",
+      "severity": "high"
+    },
+    {
+      "id": "empty_division_by_zero",
+      "file": "app/api/payroll_summary_routes.py",
+      "line_start": 10,
+      "line_end": 10,
+      "families": ["empty_or_null"],
+      "agent": "edge_case",
+      "severity": "medium"
+    }
+  ],
+  "extras": []
+}

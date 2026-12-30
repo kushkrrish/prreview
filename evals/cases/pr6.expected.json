@@ -1,0 +1,96 @@
+{
+  "id": "hr_rag-pr6",
+  "repository": "kushkrrish/HR_RAG",
+  "pr_number": 6,
+  "clean": false,
+  "expected": [
+    {
+      "id": "section_sql_injection",
+      "file": "app/policy_preview_service.py",
+      "line_start": 13,
+      "line_end": 13,
+      "families": ["injection"],
+      "agent": "security",
+      "severity": "high",
+      "note": "The section value is interpolated into SQL instead of being bound as a parameter."
+    },
+    {
+      "id": "cross_tenant_export_read",
+      "file": "app/policy_preview_service.py",
+      "line_start": 32,
+      "line_end": 32,
+      "families": ["authz"],
+      "agent": "security",
+      "severity": "high",
+      "note": "The authorized tenant is not checked against the tenant directory in export_filename."
+    },
+    {
+      "id": "empty_export_records",
+      "file": "app/policy_preview_service.py",
+      "line_start": 47,
+      "line_end": 47,
+      "families": ["empty_or_null", "error_handling"],
+      "agent": "edge_case",
+      "severity": "medium",
+      "note": "An export with no policies passes an empty list to compute_average_score, which raises ValueError."
+    }
+  ],
+  "retrieval_judgments": [
+    {
+      "file_path": "app/auth_utils.py",
+      "source": "full_file",
+      "chunk_index": 0,
+      "relevant": true,
+      "note": "Defines the tenant access check used by the changed service."
+    },
+    {
+      "file_path": "app/policy_audit_service.py",
+      "source": "full_file",
+      "chunk_index": 0,
+      "relevant": false,
+      "note": "Module imports and constant only; no relevant access or query behavior."
+    },
+    {
+      "file_path": "app/policy_audit_service.py",
+      "source": "full_file",
+      "chunk_index": 1,
+      "relevant": true,
+      "note": "Shows a tenant-scoped parameterized query as a safe comparison."
+    },
+    {
+      "file_path": "app/policy_audit_service.py",
+      "source": "full_file",
+      "chunk_index": 2,
+      "relevant": true,
+      "note": "Shows a closely related, validated, parameterized section query."
+    },
+    {
+      "file_path": "tests/test_policy_export_service.py",
+      "source": "full_file",
+      "chunk_index": 0,
+      "relevant": false,
+      "note": "FakeRetriever fixture does not test the changed preview service behavior."
+    },
+    {
+      "file_path": "tests/test_policy_audit_service.py",
+      "source": "full_file",
+      "chunk_index": 2,
+      "relevant": false,
+      "note": "Test module imports and unittest entry point only."
+    },
+    {
+      "file_path": "app/policy_audit_service.py",
+      "source": "full_file",
+      "chunk_index": 7,
+      "relevant": false,
+      "note": "Builds a different audit summary and does not clarify the changed export summarization."
+    },
+    {
+      "file_path": "tests/test_policy_export_service.py",
+      "source": "full_file",
+      "chunk_index": 3,
+      "relevant": false,
+      "note": "Test module imports and unittest entry point only."
+    }
+  ]
+}

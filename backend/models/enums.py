@@ -10,6 +10,7 @@ class AgentTypeEnum(str, Enum):
     QUALITY = "quality"
     TESTS = "tests"
     DOCS = "docs"
+    EDGE_CASE="edge_case"
 
 
 class SeverityEnum(str, Enum):

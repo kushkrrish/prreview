@@ -9,6 +9,7 @@ class AgentType(str, Enum):
     """Specialist agent families that can raise findings."""
 
     SECURITY = "security"
+    EDGE_CASE = "edge_case"
     QUALITY = "quality"
     TESTS = "tests"
     DOCS = "docs"
@@ -48,7 +49,7 @@ class Finding(BaseModel):
     )
     rationale: str = Field(description="Evidence-backed explanation for the finding.")
 
-    model_config = ConfigDict(use_enum_values=True)
+    model_config = ConfigDict(use_enum_values=True, extra="forbid")
 
     @model_validator(mode="after")
     def validate_line_range(self) -> "Finding":

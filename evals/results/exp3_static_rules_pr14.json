@@ -1,0 +1,250 @@
+{
+  "always_missed": [],
+  "case_id": "pr14-expense-reimbursement",
+  "consistency": 0.8666666666666667,
+  "duplicates_per_run": 0.3333333333333333,
+  "false_positive_examples": [],
+  "false_positives_per_run": 0.0,
+  "flaky": [
+    "PR14-002"
+  ],
+  "head_sha": "aa1de4468a0da51569a2d0bcb2b04b52ef2d029a",
+  "lenient_recall": 0.8666666666666667,
+  "modes": {
+    "indexed": {
+      "always_missed": [],
+      "case_id": "pr14-expense-reimbursement",
+      "consistency": 0.8666666666666667,
+      "duplicates_per_run": 0.3333333333333333,
+      "false_positive_examples": [],
+      "false_positives_per_run": 0.0,
+      "flaky": [
+        "PR14-002"
+      ],
+      "lenient_recall": 0.8666666666666667,
+      "per_bug": {
+        "PR14-001": {
+          "found_rate": 1.0,
+          "hit_rate": 1.0
+        },
+        "PR14-002": {
+          "found_rate": 0.3333333333333333,
+          "hit_rate": 0.3333333333333333
+        },
+        "PR14-003": {
+          "found_rate": 1.0,
+          "hit_rate": 1.0
+        },
+        "PR14-004": {
+          "found_rate": 1.0,
+          "hit_rate": 1.0
+        },
+        "PR14-005": {
+          "found_rate": 1.0,
+          "hit_rate": 1.0
+        }
+      },
+      "precision": 0.9444444444444445,
+      "retrieval": {
+        "candidate_chunks_per_run": 0.0,
+        "candidate_paths_union": [],
+        "relevance": {
+          "f1": null,
+          "mean_per_run": {
+            "f1": null,
+            "precision": null,
+            "recall": null
+          },
+          "precision": null,
+          "recall": null,
+          "relevant_paths": 0,
+          "relevant_retrieved": 0,
+          "retrieved_paths": 0
+        },
+        "relevance_note": "Add retrieval_relevant_paths to this case to calculate retrieval precision/recall.",
+        "selected_candidate_path_rate": null,
+        "selected_chunks_per_run": 0.0,
+        "selected_reference_paths_union": []
+      },
+      "run_scores": [
+        {
+          "accepted_extras": 0,
+          "bug_status": {
+            "PR14-001": "hit",
+            "PR14-002": "hit",
+            "PR14-003": "hit",
+            "PR14-004": "hit",
+            "PR14-005": "hit"
+          },
+          "duplicates": 1,
+          "expected_total": 5,
+          "false_positive_examples": [],
+          "false_positives": 0,
+          "lenient_recall": 1.0,
+          "precision": 0.8333333333333334,
+          "strict_recall": 1.0,
+          "total_findings": 6
+        },
+        {
+          "accepted_extras": 0,
+          "bug_status": {
+            "PR14-001": "hit",
+            "PR14-002": "miss",
+            "PR14-003": "hit",
+            "PR14-004": "hit",
+            "PR14-005": "hit"
+          },
+          "duplicates": 0,
+          "expected_total": 5,
+          "false_positive_examples": [],
+          "false_positives": 0,
+          "lenient_recall": 0.8,
+          "precision": 1.0,
+          "strict_recall": 0.8,
+          "total_findings": 4
+        },
+        {
+          "accepted_extras": 0,
+          "bug_status": {
+            "PR14-001": "hit",
+            "PR14-002": "miss",
+            "PR14-003": "hit",
+            "PR14-004": "hit",
+            "PR14-005": "hit"
+          },
+          "duplicates": 0,
+          "expected_total": 5,
+          "false_positive_examples": [],
+          "false_positives": 0,
+          "lenient_recall": 0.8,
+          "precision": 1.0,
+          "strict_recall": 0.8,
+          "total_findings": 4
+        }
+      ],
+      "runs": 3,
+      "strict_recall": 0.8666666666666667,
+      "timings_ms_average": {
+        "context": 1,
+        "cross_file": 5666,
+        "graph": 37771,
+        "retrieval": 51,
+        "static_analysis": 4,
+        "total": 43495
+      }
+    }
+  },
+  "per_bug": {
+    "PR14-001": {
+      "found_rate": 1.0,
+      "hit_rate": 1.0
+    },
+    "PR14-002": {
+      "found_rate": 0.3333333333333333,
+      "hit_rate": 0.3333333333333333
+    },
+    "PR14-003": {
+      "found_rate": 1.0,
+      "hit_rate": 1.0
+    },
+    "PR14-004": {
+      "found_rate": 1.0,
+      "hit_rate": 1.0
+    },
+    "PR14-005": {
+      "found_rate": 1.0,
+      "hit_rate": 1.0
+    }
+  },
+  "pr_number": 14,
+  "precision": 0.9444444444444445,
+  "repository": "kushkrrish/HR_RAG",
+  "retrieval": {
+    "candidate_chunks_per_run": 0.0,
+    "candidate_paths_union": [],
+    "relevance": {
+      "f1": null,
+      "mean_per_run": {
+        "f1": null,
+        "precision": null,
+        "recall": null
+      },
+      "precision": null,
+      "recall": null,
+      "relevant_paths": 0,
+      "relevant_retrieved": 0,
+      "retrieved_paths": 0
+    },
+    "relevance_note": "Add retrieval_relevant_paths to this case to calculate retrieval precision/recall.",
+    "selected_candidate_path_rate": null,
+    "selected_chunks_per_run": 0.0,
+    "selected_reference_paths_union": []
+  },
+  "retrieval_mode": "indexed",
+  "run_scores": [
+    {
+      "accepted_extras": 0,
+      "bug_status": {
+        "PR14-001": "hit",
+        "PR14-002": "hit",
+        "PR14-003": "hit",
+        "PR14-004": "hit",
+        "PR14-005": "hit"
+      },
+      "duplicates": 1,
+      "expected_total": 5,
+      "false_positive_examples": [],
+      "false_positives": 0,
+      "lenient_recall": 1.0,
+      "precision": 0.8333333333333334,
+      "strict_recall": 1.0,
+      "total_findings": 6
+    },
+    {
+      "accepted_extras": 0,
+      "bug_status": {
+        "PR14-001": "hit",
+        "PR14-002": "miss",
+        "PR14-003": "hit",
+        "PR14-004": "hit",
+        "PR14-005": "hit"
+      },
+      "duplicates": 0,
+      "expected_total": 5,
+      "false_positive_examples": [],
+      "false_positives": 0,
+      "lenient_recall": 0.8,
+      "precision": 1.0,
+      "strict_recall": 0.8,
+      "total_findings": 4
+    },
+    {
+      "accepted_extras": 0,
+      "bug_status": {
+        "PR14-001": "hit",
+        "PR14-002": "miss",
+        "PR14-003": "hit",
+        "PR14-004": "hit",
+        "PR14-005": "hit"
+      },
+      "duplicates": 0,
+      "expected_total": 5,
+      "false_positive_examples": [],
+      "false_positives": 0,
+      "lenient_recall": 0.8,
+      "precision": 1.0,
+      "strict_recall": 0.8,
+      "total_findings": 4
+    }
+  ],
+  "runs": 3,
+  "strict_recall": 0.8666666666666667,
+  "timings_ms_average": {
+    "context": 1,
+    "cross_file": 5666,
+    "graph": 37771,
+    "retrieval": 51,
+    "static_analysis": 4,
+    "total": 43495
+  }
+}

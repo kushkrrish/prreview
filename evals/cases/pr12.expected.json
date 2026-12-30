@@ -1,0 +1,8 @@
+{
+  "id": "pr12-clean-docstring",
+  "repository": "kushkrrish/HR_RAG",
+  "pr_number": 12,
+  "clean": true,
+  "expected": [],
+  "extras": []
+}

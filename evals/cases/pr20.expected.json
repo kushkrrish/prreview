@@ -1,0 +1,29 @@
+{
+  "id": "holdout-pr20-indirect-security",
+  "repository": "kushkrrish/HR_RAG",
+  "pr_number": 20,
+  "clean": false,
+  "expected": [
+    {
+      "id": "PR20-001",
+      "file": "app/core/report_exporter.py",
+      "line_start": 10,
+      "line_end": 11,
+      "families": ["injection", "resource", "other"],
+      "agent": "security",
+      "severity": "high",
+      "note": "Path traversal: EXPORT_ROOT / filename is not resolved and checked against EXPORT_ROOT."
+    },
+    {
+      "id": "PR20-002",
+      "file": "app/core/report_exporter.py",
+      "line_start": 16,
+      "line_end": 18,
+      "families": ["injection"],
+      "agent": "security",
+      "severity": "medium",
+      "note": "CSV formula injection: user-controlled fields are written without neutralizing leading =, +, -, or @ characters."
+    }
+  ],
+  "extras": []
+}

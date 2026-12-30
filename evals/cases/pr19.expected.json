@@ -1,0 +1,39 @@
+{
+  "id": "holdout-pr19-leave-accrual",
+  "repository": "kushkrrish/HR_RAG",
+  "pr_number": 19,
+  "clean": false,
+  "expected": [
+    {
+      "id": "PR19-001",
+      "file": "app/services/leave_accrual.py",
+      "line_start": 4,
+      "line_end": 10,
+      "families": ["data_integrity", "concurrency", "other"],
+      "agent": "edge_case",
+      "severity": "medium",
+      "note": "Mutable default argument audit_log=[] is shared across calls, leaking audit entries between employees."
+    },
+    {
+      "id": "PR19-002",
+      "file": "app/services/leave_accrual.py",
+      "line_start": 12,
+      "line_end": 22,
+      "families": ["concurrency", "data_integrity"],
+      "agent": "edge_case",
+      "severity": "high",
+      "note": "Non-atomic read-modify-write on leave balance without a transaction or lock allows lost updates under concurrency."
+    },
+    {
+      "id": "PR19-003",
+      "file": "app/services/leave_accrual.py",
+      "line_start": 16,
+      "line_end": 18,
+      "families": ["data_integrity", "other"],
+      "agent": "edge_case",
+      "severity": "high",
+      "note": "Inverted cap check (new_balance < MAX_LEAVE_CAP instead of new_balance > MAX_LEAVE_CAP) against app/config/policy.py (MAX_LEAVE_CAP = 18.0), blocking valid accruals and allowing balances above the cap."
+    }
+  ],
+  "extras": []
+}

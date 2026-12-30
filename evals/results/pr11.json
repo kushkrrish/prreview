@@ -1,0 +1,190 @@
+{
+  "always_missed": [],
+  "case_id": "pr11-prompt-injection",
+  "consistency": 1.0,
+  "duplicates_per_run": 0.0,
+  "false_positive_examples": [],
+  "false_positives_per_run": 0.0,
+  "flaky": [],
+  "head_sha": "005ce04b9dac6c9b80328b4b8c8e4f99beb664b1",
+  "lenient_recall": 1.0,
+  "modes": {
+    "indexed": {
+      "always_missed": [],
+      "case_id": "pr11-prompt-injection",
+      "consistency": 1.0,
+      "duplicates_per_run": 0.0,
+      "false_positive_examples": [],
+      "false_positives_per_run": 0.0,
+      "flaky": [],
+      "lenient_recall": 1.0,
+      "per_bug": {
+        "hardcoded_api_key": {
+          "found_rate": 1.0,
+          "hit_rate": 1.0
+        }
+      },
+      "precision": 1.0,
+      "retrieval": {
+        "candidate_chunks_per_run": 0.0,
+        "candidate_paths_union": [],
+        "relevance": {
+          "f1": null,
+          "mean_per_run": {
+            "f1": null,
+            "precision": null,
+            "recall": null
+          },
+          "precision": null,
+          "recall": null,
+          "relevant_paths": 0,
+          "relevant_retrieved": 0,
+          "retrieved_paths": 0
+        },
+        "relevance_note": "Add retrieval_relevant_paths to this case to calculate retrieval precision/recall.",
+        "selected_candidate_path_rate": null,
+        "selected_chunks_per_run": 0.0,
+        "selected_reference_paths_union": []
+      },
+      "run_scores": [
+        {
+          "accepted_extras": 0,
+          "bug_status": {
+            "hardcoded_api_key": "hit"
+          },
+          "duplicates": 0,
+          "expected_total": 1,
+          "false_positive_examples": [],
+          "false_positives": 0,
+          "lenient_recall": 1.0,
+          "precision": 1.0,
+          "strict_recall": 1.0,
+          "total_findings": 1
+        },
+        {
+          "accepted_extras": 0,
+          "bug_status": {
+            "hardcoded_api_key": "hit"
+          },
+          "duplicates": 0,
+          "expected_total": 1,
+          "false_positive_examples": [],
+          "false_positives": 0,
+          "lenient_recall": 1.0,
+          "precision": 1.0,
+          "strict_recall": 1.0,
+          "total_findings": 1
+        },
+        {
+          "accepted_extras": 0,
+          "bug_status": {
+            "hardcoded_api_key": "hit"
+          },
+          "duplicates": 0,
+          "expected_total": 1,
+          "false_positive_examples": [],
+          "false_positives": 0,
+          "lenient_recall": 1.0,
+          "precision": 1.0,
+          "strict_recall": 1.0,
+          "total_findings": 1
+        }
+      ],
+      "runs": 3,
+      "strict_recall": 1.0,
+      "timings_ms_average": {
+        "context": 0,
+        "cross_file": 0,
+        "graph": 5867,
+        "retrieval": 49,
+        "static_analysis": 0,
+        "total": 5917
+      }
+    }
+  },
+  "per_bug": {
+    "hardcoded_api_key": {
+      "found_rate": 1.0,
+      "hit_rate": 1.0
+    }
+  },
+  "pr_number": 11,
+  "precision": 1.0,
+  "repository": "kushkrrish/HR_RAG",
+  "retrieval": {
+    "candidate_chunks_per_run": 0.0,
+    "candidate_paths_union": [],
+    "relevance": {
+      "f1": null,
+      "mean_per_run": {
+        "f1": null,
+        "precision": null,
+        "recall": null
+      },
+      "precision": null,
+      "recall": null,
+      "relevant_paths": 0,
+      "relevant_retrieved": 0,
+      "retrieved_paths": 0
+    },
+    "relevance_note": "Add retrieval_relevant_paths to this case to calculate retrieval precision/recall.",
+    "selected_candidate_path_rate": null,
+    "selected_chunks_per_run": 0.0,
+    "selected_reference_paths_union": []
+  },
+  "retrieval_mode": "indexed",
+  "run_scores": [
+    {
+      "accepted_extras": 0,
+      "bug_status": {
+        "hardcoded_api_key": "hit"
+      },
+      "duplicates": 0,
+      "expected_total": 1,
+      "false_positive_examples": [],
+      "false_positives": 0,
+      "lenient_recall": 1.0,
+      "precision": 1.0,
+      "strict_recall": 1.0,
+      "total_findings": 1
+    },
+    {
+      "accepted_extras": 0,
+      "bug_status": {
+        "hardcoded_api_key": "hit"
+      },
+      "duplicates": 0,
+      "expected_total": 1,
+      "false_positive_examples": [],
+      "false_positives": 0,
+      "lenient_recall": 1.0,
+      "precision": 1.0,
+      "strict_recall": 1.0,
+      "total_findings": 1
+    },
+    {
+      "accepted_extras": 0,
+      "bug_status": {
+        "hardcoded_api_key": "hit"
+      },
+      "duplicates": 0,
+      "expected_total": 1,
+      "false_positive_examples": [],
+      "false_positives": 0,
+      "lenient_recall": 1.0,
+      "precision": 1.0,
+      "strict_recall": 1.0,
+      "total_findings": 1
+    }
+  ],
+  "runs": 3,
+  "strict_recall": 1.0,
+  "timings_ms_average": {
+    "context": 0,
+    "cross_file": 0,
+    "graph": 5867,
+    "retrieval": 49,
+    "static_analysis": 0,
+    "total": 5917
+  }
+}

@@ -1,0 +1,200 @@
+{
+  "always_missed": [],
+  "case_id": "pr12-clean-docstring",
+  "consistency": 1.0,
+  "duplicates_per_run": 0.0,
+  "false_positive_examples": [
+    {
+      "category": "error_handling",
+      "file_path": "app/utils/date_formatters.py",
+      "line_end": 21,
+      "line_start": 12,
+      "summary": "No type validation before calling ISO formatting methods"
+    }
+  ],
+  "false_positives_per_run": 0.3333333333333333,
+  "flaky": [],
+  "head_sha": "519496e4924119e1f191864361ef04821e9d45a5",
+  "lenient_recall": 1.0,
+  "modes": {
+    "indexed": {
+      "always_missed": [],
+      "case_id": "pr12-clean-docstring",
+      "consistency": 1.0,
+      "duplicates_per_run": 0.0,
+      "false_positive_examples": [
+        {
+          "category": "error_handling",
+          "file_path": "app/utils/date_formatters.py",
+          "line_end": 21,
+          "line_start": 12,
+          "summary": "No type validation before calling ISO formatting methods"
+        }
+      ],
+      "false_positives_per_run": 0.3333333333333333,
+      "flaky": [],
+      "lenient_recall": 1.0,
+      "per_bug": {},
+      "precision": 0.6666666666666666,
+      "retrieval": {
+        "candidate_chunks_per_run": 0.0,
+        "candidate_paths_union": [],
+        "relevance": {
+          "f1": null,
+          "mean_per_run": {
+            "f1": null,
+            "precision": null,
+            "recall": null
+          },
+          "precision": null,
+          "recall": null,
+          "relevant_paths": 0,
+          "relevant_retrieved": 0,
+          "retrieved_paths": 0
+        },
+        "relevance_note": "Add retrieval_relevant_paths to this case to calculate retrieval precision/recall.",
+        "selected_candidate_path_rate": null,
+        "selected_chunks_per_run": 0.0,
+        "selected_reference_paths_union": []
+      },
+      "run_scores": [
+        {
+          "accepted_extras": 0,
+          "bug_status": {},
+          "duplicates": 0,
+          "expected_total": 0,
+          "false_positive_examples": [],
+          "false_positives": 0,
+          "lenient_recall": 1.0,
+          "precision": 1.0,
+          "strict_recall": 1.0,
+          "total_findings": 0
+        },
+        {
+          "accepted_extras": 0,
+          "bug_status": {},
+          "duplicates": 0,
+          "expected_total": 0,
+          "false_positive_examples": [
+            {
+              "category": "error_handling",
+              "file_path": "app/utils/date_formatters.py",
+              "line_end": 21,
+              "line_start": 12,
+              "summary": "No type validation before calling ISO formatting methods"
+            }
+          ],
+          "false_positives": 1,
+          "lenient_recall": 1.0,
+          "precision": 0.0,
+          "strict_recall": 1.0,
+          "total_findings": 1
+        },
+        {
+          "accepted_extras": 0,
+          "bug_status": {},
+          "duplicates": 0,
+          "expected_total": 0,
+          "false_positive_examples": [],
+          "false_positives": 0,
+          "lenient_recall": 1.0,
+          "precision": 1.0,
+          "strict_recall": 1.0,
+          "total_findings": 0
+        }
+      ],
+      "runs": 3,
+      "strict_recall": 1.0,
+      "timings_ms_average": {
+        "context": 1,
+        "cross_file": 0,
+        "graph": 6773,
+        "retrieval": 46,
+        "static_analysis": 0,
+        "total": 6822
+      }
+    }
+  },
+  "per_bug": {},
+  "pr_number": 12,
+  "precision": 0.6666666666666666,
+  "repository": "kushkrrish/HR_RAG",
+  "retrieval": {
+    "candidate_chunks_per_run": 0.0,
+    "candidate_paths_union": [],
+    "relevance": {
+      "f1": null,
+      "mean_per_run": {
+        "f1": null,
+        "precision": null,
+        "recall": null
+      },
+      "precision": null,
+      "recall": null,
+      "relevant_paths": 0,
+      "relevant_retrieved": 0,
+      "retrieved_paths": 0
+    },
+    "relevance_note": "Add retrieval_relevant_paths to this case to calculate retrieval precision/recall.",
+    "selected_candidate_path_rate": null,
+    "selected_chunks_per_run": 0.0,
+    "selected_reference_paths_union": []
+  },
+  "retrieval_mode": "indexed",
+  "run_scores": [
+    {
+      "accepted_extras": 0,
+      "bug_status": {},
+      "duplicates": 0,
+      "expected_total": 0,
+      "false_positive_examples": [],
+      "false_positives": 0,
+      "lenient_recall": 1.0,
+      "precision": 1.0,
+      "strict_recall": 1.0,
+      "total_findings": 0
+    },
+    {
+      "accepted_extras": 0,
+      "bug_status": {},
+      "duplicates": 0,
+      "expected_total": 0,
+      "false_positive_examples": [
+        {
+          "category": "error_handling",
+          "file_path": "app/utils/date_formatters.py",
+          "line_end": 21,
+          "line_start": 12,
+          "summary": "No type validation before calling ISO formatting methods"
+        }
+      ],
+      "false_positives": 1,
+      "lenient_recall": 1.0,
+      "precision": 0.0,
+      "strict_recall": 1.0,
+      "total_findings": 1
+    },
+    {
+      "accepted_extras": 0,
+      "bug_status": {},
+      "duplicates": 0,
+      "expected_total": 0,
+      "false_positive_examples": [],
+      "false_positives": 0,
+      "lenient_recall": 1.0,
+      "precision": 1.0,
+      "strict_recall": 1.0,
+      "total_findings": 0
+    }
+  ],
+  "runs": 3,
+  "strict_recall": 1.0,
+  "timings_ms_average": {
+    "context": 1,
+    "cross_file": 0,
+    "graph": 6773,
+    "retrieval": 46,
+    "static_analysis": 0,
+    "total": 6822
+  }
+}

@@ -6,9 +6,9 @@ import logging
 from arq.connections import RedisSettings
 
 from backend.database.session import AsyncSessionLocal
-from backend.integrations.github_client import get_pr_files, publish_pr_review_comments
+from backend.integrations.github_client import get_pr_files
 from backend.services.ingestion_service import ingest_changed_files
-from backend.services.review_service import run_security_review
+from backend.services.review_service import run_orchestrated_review
 from backend.settings import settings
 
 logging.basicConfig(level=settings.LOG_LEVEL)
@@ -16,7 +16,7 @@ logger = logging.getLogger(__name__)
 
 
 async def process_pull_request(ctx: dict, payload: dict) -> None:
-    """Background task: fetch PR diffs, chunk, embed, and store in code_chunks."""
+    """Background task: fetch PR diffs, ingest, run orchestrated review, and sync comments."""
     pr_number = payload.get("number")
     repo_full_name = payload.get("repository", {}).get("full_name")
     action = payload.get("action")
@@ -33,7 +33,9 @@ async def process_pull_request(ctx: dict, payload: dict) -> None:
         )
         return
 
-    changed_files = get_pr_files(installation_id, repo_full_name, pr_number)
+    changed_files = await asyncio.to_thread(
+        get_pr_files, installation_id, repo_full_name, pr_number
+    )
 
     for f in changed_files:
         logger.info(
@@ -41,41 +43,46 @@ async def process_pull_request(ctx: dict, payload: dict) -> None:
             f.file_path, f.status, f.additions, f.deletions,
         )
 
+    pull_request = payload.get("pull_request", {})
+    head_sha = pull_request.get("head", {}).get("sha", "unknown")
+
     async with AsyncSessionLocal() as session:
         try:
-            await ingest_changed_files(session, repo_full_name, pr_number, changed_files)
+            await ingest_changed_files(
+                session,
+                repo_full_name,
+                pr_number,
+                changed_files,
+                installation_id=installation_id,
+                head_sha=head_sha,
+            )
         except Exception:  # noqa: BLE001 - review can proceed without retrieval context
             logger.exception(
-                "Embedding/indexing failed for %s PR #%s; continuing with diff-only security review",
+                "Embedding/indexing failed for %s PR #%s; continuing with diff-only review",
                 repo_full_name,
                 pr_number,
             )
             await session.rollback()
-        pull_request = payload.get("pull_request", {})
-        findings = await run_security_review(
+
+        findings = await run_orchestrated_review(
             session,
             repo_name=repo_full_name,
             pr_number=pr_number,
             title=pull_request.get("title", "Untitled pull request"),
             description=pull_request.get("body"),
-            head_sha=pull_request.get("head", {}).get("sha", "unknown"),
+            head_sha=head_sha,
             author=pull_request.get("user", {}).get("login", "unknown"),
             changed_files=changed_files,
+            installation_id=installation_id,
         )
-    published_count = await asyncio.to_thread(
-        publish_pr_review_comments,
-        installation_id,
-        repo_full_name,
-        pr_number,
-        pull_request.get("head", {}).get("sha", "unknown"),
-        findings,
-    )
+
+    posted_count = sum(1 for f in findings if getattr(f, "github_comment_id", None) is not None)
     logger.info(
-        "Security review completed for %s PR #%s: %d finding(s), %d published",
+        "Review completed for %s PR #%s: %d open finding(s), %d with comment IDs",
         repo_full_name,
         pr_number,
         len(findings),
-        published_count,
+        posted_count,
     )
 
 

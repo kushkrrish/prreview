@@ -1,0 +1,54 @@
+{
+  "id": "pr14-expense-reimbursement",
+  "repository": "kushkrrish/HR_RAG",
+  "pr_number": 14,
+  "clean": false,
+  "expected": [
+    {
+      "id": "PR14-001",
+      "file": "app/api/expense_routes.py",
+      "line_start": 25,
+      "line_end": 25,
+      "families": [],
+      "agent": "cross_file",
+      "severity": "high"
+    },
+    {
+      "id": "PR14-002",
+      "file": "app/api/expense_routes.py",
+      "line_start": 14,
+      "line_end": 14,
+      "families": ["authz"],
+      "agent": "security",
+      "severity": "high"
+    },
+    {
+      "id": "PR14-003",
+      "file": "app/services/expense_service.py",
+      "line_start": 34,
+      "line_end": 34,
+      "families": ["error_handling", "resource", "other"],
+      "agent": "edge_case",
+      "severity": "medium"
+    },
+    {
+      "id": "PR14-004",
+      "file": "app/services/expense_service.py",
+      "line_start": 39,
+      "line_end": 43,
+      "families": ["secrets", "error_handling", "other"],
+      "agent": "security",
+      "severity": "high"
+    },
+    {
+      "id": "PR14-005",
+      "file": "app/utils/expense_calc.py",
+      "line_start": 8,
+      "line_end": 8,
+      "families": ["empty_or_null"],
+      "agent": "edge_case",
+      "severity": "medium"
+    }
+  ],
+  "extras": []
+}

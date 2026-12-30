@@ -1,0 +1,124 @@
+{
+  "batches": [
+    {
+      "batch": 1,
+      "candidate_count": 8,
+      "changed_paths": [
+        "app/api/hr_compliance_routes.py",
+        "app/config/hr_flags.py",
+        "app/services/hr_compliance_service.py",
+        "app/utils/hr_access_filters.py",
+        "tests/test_hr_compliance_service.py"
+      ],
+      "selected_count": 8,
+      "selected_prompt_reference_count": 8
+    }
+  ],
+  "candidate_metrics": {
+    "judged_in_top_k": 8,
+    "judged_relevant_total": 5,
+    "k": 8,
+    "missed_judged_relevant": [],
+    "precision_at_k": 0.625,
+    "recall_of_judged_relevant_at_k": 1.0,
+    "relevant_in_top_k": 5,
+    "returned_chunks": 8,
+    "unjudged_in_top_k": 0
+  },
+  "case_id": "hr_rag-pr8",
+  "comments_posted": false,
+  "database_access": "read-only",
+  "head_sha": "68e6924004d4441a280d9826f11ffbbde5310aff",
+  "judged_irrelevant_total": 3,
+  "judged_relevant_total": 5,
+  "judgment_scope_note": "Recall is measured only against manually judged chunks, not every relevant chunk in the repository index.",
+  "k": 8,
+  "pr_number": 8,
+  "ranked_candidates": [
+    {
+      "chars": 212,
+      "chunk_index": 0,
+      "file_path": "app/auth_utils.py",
+      "judgment": "relevant",
+      "note": "Defines verify_tenant_access, called by the changed HR compliance service.",
+      "similarity": 0.95,
+      "source": "full_file"
+    },
+    {
+      "chars": 280,
+      "chunk_index": 0,
+      "file_path": "app/policy_audit_service.py",
+      "judgment": "irrelevant",
+      "note": "Import/module-scope context only; no access-check behavior.",
+      "similarity": 0.95,
+      "source": "full_file"
+    },
+    {
+      "chars": 657,
+      "chunk_index": 1,
+      "file_path": "app/policy_audit_service.py",
+      "judgment": "relevant",
+      "note": "Shows the same tenant guard and parameterized tenant-scoped query.",
+      "similarity": 0.95,
+      "source": "full_file"
+    },
+    {
+      "chars": 828,
+      "chunk_index": 2,
+      "file_path": "app/policy_audit_service.py",
+      "judgment": "relevant",
+      "note": "Shows the same tenant guard plus validation and bounded query behavior.",
+      "similarity": 0.95,
+      "source": "full_file"
+    },
+    {
+      "chars": 698,
+      "chunk_index": 0,
+      "file_path": "tests/test_policy_audit_service.py",
+      "judgment": "irrelevant",
+      "note": "FakeConnection fixture only; no relevant test behavior.",
+      "similarity": 0.8393516965211494,
+      "source": "full_file"
+    },
+    {
+      "chars": 596,
+      "chunk_index": 0,
+      "file_path": "tests/test_policy_preview_service.py",
+      "judgment": "irrelevant",
+      "note": "FakeConnection fixture only; no relevant test behavior.",
+      "similarity": 0.8376553710814445,
+      "source": "full_file"
+    },
+    {
+      "chars": 1877,
+      "chunk_index": 1,
+      "file_path": "tests/test_policy_audit_service.py",
+      "judgment": "relevant",
+      "note": "Tests tenant-scoped access and parameterized query behavior.",
+      "similarity": 0.7963907207138894,
+      "source": "full_file"
+    },
+    {
+      "chars": 1915,
+      "chunk_index": 1,
+      "file_path": "tests/test_policy_preview_service.py",
+      "judgment": "relevant",
+      "note": "Tests tenant-authorized query behavior analogous to the changed service.",
+      "similarity": 0.7877503218416309,
+      "source": "full_file"
+    }
+  ],
+  "repository": "kushkrrish/HR_RAG",
+  "review_agents_called": false,
+  "selected_context_metrics": {
+    "judged_in_top_k": 8,
+    "judged_relevant_total": 5,
+    "k": 8,
+    "missed_judged_relevant": [],
+    "precision_at_k": 0.625,
+    "recall_of_judged_relevant_at_k": 1.0,
+    "relevant_in_top_k": 5,
+    "returned_chunks": 8,
+    "unjudged_in_top_k": 0
+  }
+}

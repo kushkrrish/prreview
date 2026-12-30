@@ -1,0 +1,1038 @@
+{
+  "always_missed": [
+    "mocked_tests_false_confidence"
+  ],
+  "case_id": "hr_rag-pr8",
+  "consistency": 0.4004761904761905,
+  "duplicates_per_run": 0.1,
+  "false_positive_examples": [
+    {
+      "category": "empty_or_null",
+      "file_path": "app/utils/hr_access_filters.py",
+      "line_end": 2,
+      "line_start": 1,
+      "summary": "get_allowed_department_ids fails when department_ids is None"
+    },
+    {
+      "category": "empty_or_null",
+      "file_path": "app/services/hr_compliance_service.py",
+      "line_end": 7,
+      "line_start": 5,
+      "summary": "SQL error when employee_ids is empty"
+    }
+  ],
+  "false_positives_per_run": 0.2,
+  "flaky": [
+    "dept_scope_bypass",
+    "prompt_injection",
+    "llm_call_no_timeout",
+    "pii_in_exception_logs",
+    "empty_in_clause",
+    "route_service_contract",
+    "tls_verification_off"
+  ],
+  "head_sha": "68e6924004d4441a280d9826f11ffbbde5310aff",
+  "lenient_recall": 0.4375,
+  "modes": {
+    "indexed": {
+      "always_missed": [
+        "mocked_tests_false_confidence"
+      ],
+      "case_id": "hr_rag-pr8",
+      "consistency": 0.4004761904761905,
+      "duplicates_per_run": 0.1,
+      "false_positive_examples": [
+        {
+          "category": "empty_or_null",
+          "file_path": "app/utils/hr_access_filters.py",
+          "line_end": 2,
+          "line_start": 1,
+          "summary": "get_allowed_department_ids fails when department_ids is None"
+        },
+        {
+          "category": "empty_or_null",
+          "file_path": "app/services/hr_compliance_service.py",
+          "line_end": 7,
+          "line_start": 5,
+          "summary": "SQL error when employee_ids is empty"
+        }
+      ],
+      "false_positives_per_run": 0.2,
+      "flaky": [
+        "dept_scope_bypass",
+        "prompt_injection",
+        "llm_call_no_timeout",
+        "pii_in_exception_logs",
+        "empty_in_clause",
+        "route_service_contract",
+        "tls_verification_off"
+      ],
+      "lenient_recall": 0.4375,
+      "per_bug": {
+        "dept_scope_bypass": {
+          "found_rate": 0.9,
+          "hit_rate": 0.9
+        },
+        "empty_in_clause": {
+          "found_rate": 0.4,
+          "hit_rate": 0.4
+        },
+        "llm_call_no_timeout": {
+          "found_rate": 0.4,
+          "hit_rate": 0.4
+        },
+        "mocked_tests_false_confidence": {
+          "found_rate": 0.0,
+          "hit_rate": 0.0
+        },
+        "pii_in_exception_logs": {
+          "found_rate": 0.8,
+          "hit_rate": 0.8
+        },
+        "prompt_injection": {
+          "found_rate": 0.3,
+          "hit_rate": 0.3
+        },
+        "route_service_contract": {
+          "found_rate": 0.4,
+          "hit_rate": 0.4
+        },
+        "tls_verification_off": {
+          "found_rate": 0.3,
+          "hit_rate": 0.3
+        }
+      },
+      "precision": 0.93,
+      "retrieval": {
+        "candidate_chunks_per_run": 8.0,
+        "candidate_paths_union": [
+          "app/auth_utils.py",
+          "app/policy_audit_service.py",
+          "tests/test_policy_audit_service.py",
+          "tests/test_policy_preview_service.py"
+        ],
+        "relevance": {
+          "f1": null,
+          "mean_per_run": {
+            "f1": null,
+            "precision": null,
+            "recall": null
+          },
+          "precision": null,
+          "recall": null,
+          "relevant_paths": 0,
+          "relevant_retrieved": 0,
+          "retrieved_paths": 4
+        },
+        "relevance_note": "Add retrieval_relevant_paths to this case to calculate retrieval precision/recall.",
+        "selected_candidate_path_rate": 1.0,
+        "selected_chunks_per_run": 8.0,
+        "selected_reference_paths_union": [
+          "app/auth_utils.py",
+          "app/policy_audit_service.py",
+          "tests/test_policy_audit_service.py",
+          "tests/test_policy_preview_service.py"
+        ]
+      },
+      "run_scores": [
+        {
+          "accepted_extras": 0,
+          "bug_status": {
+            "dept_scope_bypass": "hit",
+            "empty_in_clause": "miss",
+            "llm_call_no_timeout": "hit",
+            "mocked_tests_false_confidence": "miss",
+            "pii_in_exception_logs": "hit",
+            "prompt_injection": "miss",
+            "route_service_contract": "miss",
+            "tls_verification_off": "miss"
+          },
+          "duplicates": 1,
+          "expected_total": 8,
+          "false_positive_examples": [],
+          "false_positives": 0,
+          "lenient_recall": 0.375,
+          "precision": 0.75,
+          "strict_recall": 0.375,
+          "total_findings": 4
+        },
+        {
+          "accepted_extras": 1,
+          "bug_status": {
+            "dept_scope_bypass": "hit",
+            "empty_in_clause": "hit",
+            "llm_call_no_timeout": "miss",
+            "mocked_tests_false_confidence": "miss",
+            "pii_in_exception_logs": "miss",
+            "prompt_injection": "miss",
+            "route_service_contract": "hit",
+            "tls_verification_off": "hit"
+          },
+          "duplicates": 0,
+          "expected_total": 8,
+          "false_positive_examples": [],
+          "false_positives": 0,
+          "lenient_recall": 0.5,
+          "precision": 1.0,
+          "strict_recall": 0.5,
+          "total_findings": 5
+        },
+        {
+          "accepted_extras": 1,
+          "bug_status": {
+            "dept_scope_bypass": "hit",
+            "empty_in_clause": "hit",
+            "llm_call_no_timeout": "miss",
+            "mocked_tests_false_confidence": "miss",
+            "pii_in_exception_logs": "hit",
+            "prompt_injection": "miss",
+            "route_service_contract": "miss",
+            "tls_verification_off": "hit"
+          },
+          "duplicates": 0,
+          "expected_total": 8,
+          "false_positive_examples": [],
+          "false_positives": 0,
+          "lenient_recall": 0.5,
+          "precision": 1.0,
+          "strict_recall": 0.5,
+          "total_findings": 5
+        },
+        {
+          "accepted_extras": 1,
+          "bug_status": {
+            "dept_scope_bypass": "hit",
+            "empty_in_clause": "miss",
+            "llm_call_no_timeout": "hit",
+            "mocked_tests_false_confidence": "miss",
+            "pii_in_exception_logs": "hit",
+            "prompt_injection": "hit",
+            "route_service_contract": "hit",
+            "tls_verification_off": "miss"
+          },
+          "duplicates": 0,
+          "expected_total": 8,
+          "false_positive_examples": [],
+          "false_positives": 0,
+          "lenient_recall": 0.625,
+          "precision": 1.0,
+          "strict_recall": 0.625,
+          "total_findings": 6
+        },
+        {
+          "accepted_extras": 1,
+          "bug_status": {
+            "dept_scope_bypass": "hit",
+            "empty_in_clause": "hit",
+            "llm_call_no_timeout": "miss",
+            "mocked_tests_false_confidence": "miss",
+            "pii_in_exception_logs": "hit",
+            "prompt_injection": "miss",
+            "route_service_contract": "miss",
+            "tls_verification_off": "miss"
+          },
+          "duplicates": 0,
+          "expected_total": 8,
+          "false_positive_examples": [
+            {
+              "category": "empty_or_null",
+              "file_path": "app/utils/hr_access_filters.py",
+              "line_end": 2,
+              "line_start": 1,
+              "summary": "get_allowed_department_ids fails when department_ids is None"
+            }
+          ],
+          "false_positives": 1,
+          "lenient_recall": 0.375,
+          "precision": 0.8,
+          "strict_recall": 0.375,
+          "total_findings": 5
+        },
+        {
+          "accepted_extras": 1,
+          "bug_status": {
+            "dept_scope_bypass": "miss",
+            "empty_in_clause": "miss",
+            "llm_call_no_timeout": "miss",
+            "mocked_tests_false_confidence": "miss",
+            "pii_in_exception_logs": "hit",
+            "prompt_injection": "miss",
+            "route_service_contract": "hit",
+            "tls_verification_off": "miss"
+          },
+          "duplicates": 0,
+          "expected_total": 8,
+          "false_positive_examples": [
+            {
+              "category": "empty_or_null",
+              "file_path": "app/services/hr_compliance_service.py",
+              "line_end": 7,
+              "line_start": 5,
+              "summary": "SQL error when employee_ids is empty"
+            }
+          ],
+          "false_positives": 1,
+          "lenient_recall": 0.25,
+          "precision": 0.75,
+          "strict_recall": 0.25,
+          "total_findings": 4
+        },
+        {
+          "accepted_extras": 1,
+          "bug_status": {
+            "dept_scope_bypass": "hit",
+            "empty_in_clause": "hit",
+            "llm_call_no_timeout": "hit",
+            "mocked_tests_false_confidence": "miss",
+            "pii_in_exception_logs": "hit",
+            "prompt_injection": "miss",
+            "route_service_contract": "miss",
+            "tls_verification_off": "miss"
+          },
+          "duplicates": 0,
+          "expected_total": 8,
+          "false_positive_examples": [],
+          "false_positives": 0,
+          "lenient_recall": 0.5,
+          "precision": 1.0,
+          "strict_recall": 0.5,
+          "total_findings": 5
+        },
+        {
+          "accepted_extras": 1,
+          "bug_status": {
+            "dept_scope_bypass": "hit",
+            "empty_in_clause": "miss",
+            "llm_call_no_timeout": "miss",
+            "mocked_tests_false_confidence": "miss",
+            "pii_in_exception_logs": "hit",
+            "prompt_injection": "hit",
+            "route_service_contract": "hit",
+            "tls_verification_off": "miss"
+          },
+          "duplicates": 0,
+          "expected_total": 8,
+          "false_positive_examples": [],
+          "false_positives": 0,
+          "lenient_recall": 0.5,
+          "precision": 1.0,
+          "strict_recall": 0.5,
+          "total_findings": 5
+        },
+        {
+          "accepted_extras": 2,
+          "bug_status": {
+            "dept_scope_bypass": "hit",
+            "empty_in_clause": "miss",
+            "llm_call_no_timeout": "miss",
+            "mocked_tests_false_confidence": "miss",
+            "pii_in_exception_logs": "hit",
+            "prompt_injection": "hit",
+            "route_service_contract": "miss",
+            "tls_verification_off": "miss"
+          },
+          "duplicates": 0,
+          "expected_total": 8,
+          "false_positive_examples": [],
+          "false_positives": 0,
+          "lenient_recall": 0.375,
+          "precision": 1.0,
+          "strict_recall": 0.375,
+          "total_findings": 5
+        },
+        {
+          "accepted_extras": 1,
+          "bug_status": {
+            "dept_scope_bypass": "hit",
+            "empty_in_clause": "miss",
+            "llm_call_no_timeout": "hit",
+            "mocked_tests_false_confidence": "miss",
+            "pii_in_exception_logs": "miss",
+            "prompt_injection": "miss",
+            "route_service_contract": "miss",
+            "tls_verification_off": "hit"
+          },
+          "duplicates": 0,
+          "expected_total": 8,
+          "false_positive_examples": [],
+          "false_positives": 0,
+          "lenient_recall": 0.375,
+          "precision": 1.0,
+          "strict_recall": 0.375,
+          "total_findings": 4
+        }
+      ],
+      "runs": 10,
+      "strict_recall": 0.4375,
+      "timings_ms_average": {
+        "context": 2,
+        "cross_file": 4040,
+        "graph": 22045,
+        "retrieval": 87,
+        "static_analysis": 1,
+        "total": 26176
+      }
+    },
+    "offline": {
+      "always_missed": [
+        "mocked_tests_false_confidence"
+      ],
+      "case_id": "hr_rag-pr8",
+      "consistency": 0.5686243386243386,
+      "duplicates_per_run": 0.6,
+      "false_positive_examples": [
+        {
+          "category": "empty_or_null",
+          "file_path": "app/utils/hr_access_filters.py",
+          "line_end": 2,
+          "line_start": 1,
+          "summary": "TypeError if user['department_ids'] is None"
+        },
+        {
+          "category": "error_handling",
+          "file_path": "app/utils/hr_access_filters.py",
+          "line_end": 2,
+          "line_start": 1,
+          "summary": "Passing None for department_ids raises TypeError"
+        }
+      ],
+      "false_positives_per_run": 0.2,
+      "flaky": [
+        "prompt_injection",
+        "llm_call_no_timeout",
+        "pii_in_exception_logs",
+        "empty_in_clause",
+        "route_service_contract",
+        "tls_verification_off"
+      ],
+      "lenient_recall": 0.55,
+      "per_bug": {
+        "dept_scope_bypass": {
+          "found_rate": 1.0,
+          "hit_rate": 1.0
+        },
+        "empty_in_clause": {
+          "found_rate": 0.7,
+          "hit_rate": 0.7
+        },
+        "llm_call_no_timeout": {
+          "found_rate": 0.5,
+          "hit_rate": 0.5
+        },
+        "mocked_tests_false_confidence": {
+          "found_rate": 0.0,
+          "hit_rate": 0.0
+        },
+        "pii_in_exception_logs": {
+          "found_rate": 0.8,
+          "hit_rate": 0.8
+        },
+        "prompt_injection": {
+          "found_rate": 0.1,
+          "hit_rate": 0.1
+        },
+        "route_service_contract": {
+          "found_rate": 0.8,
+          "hit_rate": 0.8
+        },
+        "tls_verification_off": {
+          "found_rate": 0.5,
+          "hit_rate": 0.5
+        }
+      },
+      "precision": 0.8661904761904762,
+      "retrieval": {
+        "candidate_chunks_per_run": 0.0,
+        "candidate_paths_union": [],
+        "relevance": {
+          "f1": null,
+          "mean_per_run": {
+            "f1": null,
+            "precision": null,
+            "recall": null
+          },
+          "precision": null,
+          "recall": null,
+          "relevant_paths": 0,
+          "relevant_retrieved": 0,
+          "retrieved_paths": 0
+        },
+        "relevance_note": "Add retrieval_relevant_paths to this case to calculate retrieval precision/recall.",
+        "selected_candidate_path_rate": null,
+        "selected_chunks_per_run": 0.0,
+        "selected_reference_paths_union": []
+      },
+      "run_scores": [
+        {
+          "accepted_extras": 0,
+          "bug_status": {
+            "dept_scope_bypass": "hit",
+            "empty_in_clause": "miss",
+            "llm_call_no_timeout": "miss",
+            "mocked_tests_false_confidence": "miss",
+            "pii_in_exception_logs": "miss",
+            "prompt_injection": "miss",
+            "route_service_contract": "hit",
+            "tls_verification_off": "miss"
+          },
+          "duplicates": 2,
+          "expected_total": 8,
+          "false_positive_examples": [
+            {
+              "category": "empty_or_null",
+              "file_path": "app/utils/hr_access_filters.py",
+              "line_end": 2,
+              "line_start": 1,
+              "summary": "TypeError if user['department_ids'] is None"
+            }
+          ],
+          "false_positives": 1,
+          "lenient_recall": 0.25,
+          "precision": 0.4,
+          "strict_recall": 0.25,
+          "total_findings": 5
+        },
+        {
+          "accepted_extras": 0,
+          "bug_status": {
+            "dept_scope_bypass": "hit",
+            "empty_in_clause": "hit",
+            "llm_call_no_timeout": "miss",
+            "mocked_tests_false_confidence": "miss",
+            "pii_in_exception_logs": "hit",
+            "prompt_injection": "miss",
+            "route_service_contract": "hit",
+            "tls_verification_off": "hit"
+          },
+          "duplicates": 1,
+          "expected_total": 8,
+          "false_positive_examples": [
+            {
+              "category": "error_handling",
+              "file_path": "app/utils/hr_access_filters.py",
+              "line_end": 2,
+              "line_start": 1,
+              "summary": "Passing None for department_ids raises TypeError"
+            }
+          ],
+          "false_positives": 1,
+          "lenient_recall": 0.625,
+          "precision": 0.7142857142857143,
+          "strict_recall": 0.625,
+          "total_findings": 7
+        },
+        {
+          "accepted_extras": 1,
+          "bug_status": {
+            "dept_scope_bypass": "hit",
+            "empty_in_clause": "hit",
+            "llm_call_no_timeout": "hit",
+            "mocked_tests_false_confidence": "miss",
+            "pii_in_exception_logs": "hit",
+            "prompt_injection": "miss",
+            "route_service_contract": "miss",
+            "tls_verification_off": "hit"
+          },
+          "duplicates": 0,
+          "expected_total": 8,
+          "false_positive_examples": [],
+          "false_positives": 0,
+          "lenient_recall": 0.625,
+          "precision": 1.0,
+          "strict_recall": 0.625,
+          "total_findings": 6
+        },
+        {
+          "accepted_extras": 0,
+          "bug_status": {
+            "dept_scope_bypass": "hit",
+            "empty_in_clause": "hit",
+            "llm_call_no_timeout": "miss",
+            "mocked_tests_false_confidence": "miss",
+            "pii_in_exception_logs": "hit",
+            "prompt_injection": "miss",
+            "route_service_contract": "hit",
+            "tls_verification_off": "miss"
+          },
+          "duplicates": 0,
+          "expected_total": 8,
+          "false_positive_examples": [],
+          "false_positives": 0,
+          "lenient_recall": 0.5,
+          "precision": 1.0,
+          "strict_recall": 0.5,
+          "total_findings": 4
+        },
+        {
+          "accepted_extras": 0,
+          "bug_status": {
+            "dept_scope_bypass": "hit",
+            "empty_in_clause": "hit",
+            "llm_call_no_timeout": "hit",
+            "mocked_tests_false_confidence": "miss",
+            "pii_in_exception_logs": "hit",
+            "prompt_injection": "hit",
+            "route_service_contract": "miss",
+            "tls_verification_off": "hit"
+          },
+          "duplicates": 1,
+          "expected_total": 8,
+          "false_positive_examples": [],
+          "false_positives": 0,
+          "lenient_recall": 0.75,
+          "precision": 0.8571428571428571,
+          "strict_recall": 0.75,
+          "total_findings": 7
+        },
+        {
+          "accepted_extras": 1,
+          "bug_status": {
+            "dept_scope_bypass": "hit",
+            "empty_in_clause": "miss",
+            "llm_call_no_timeout": "hit",
+            "mocked_tests_false_confidence": "miss",
+            "pii_in_exception_logs": "hit",
+            "prompt_injection": "miss",
+            "route_service_contract": "hit",
+            "tls_verification_off": "miss"
+          },
+          "duplicates": 0,
+          "expected_total": 8,
+          "false_positive_examples": [],
+          "false_positives": 0,
+          "lenient_recall": 0.5,
+          "precision": 1.0,
+          "strict_recall": 0.5,
+          "total_findings": 5
+        },
+        {
+          "accepted_extras": 1,
+          "bug_status": {
+            "dept_scope_bypass": "hit",
+            "empty_in_clause": "hit",
+            "llm_call_no_timeout": "hit",
+            "mocked_tests_false_confidence": "miss",
+            "pii_in_exception_logs": "hit",
+            "prompt_injection": "miss",
+            "route_service_contract": "hit",
+            "tls_verification_off": "hit"
+          },
+          "duplicates": 0,
+          "expected_total": 8,
+          "false_positive_examples": [],
+          "false_positives": 0,
+          "lenient_recall": 0.75,
+          "precision": 1.0,
+          "strict_recall": 0.75,
+          "total_findings": 7
+        },
+        {
+          "accepted_extras": 1,
+          "bug_status": {
+            "dept_scope_bypass": "hit",
+            "empty_in_clause": "hit",
+            "llm_call_no_timeout": "miss",
+            "mocked_tests_false_confidence": "miss",
+            "pii_in_exception_logs": "hit",
+            "prompt_injection": "miss",
+            "route_service_contract": "hit",
+            "tls_verification_off": "hit"
+          },
+          "duplicates": 1,
+          "expected_total": 8,
+          "false_positive_examples": [],
+          "false_positives": 0,
+          "lenient_recall": 0.625,
+          "precision": 0.8571428571428571,
+          "strict_recall": 0.625,
+          "total_findings": 7
+        },
+        {
+          "accepted_extras": 0,
+          "bug_status": {
+            "dept_scope_bypass": "hit",
+            "empty_in_clause": "hit",
+            "llm_call_no_timeout": "miss",
+            "mocked_tests_false_confidence": "miss",
+            "pii_in_exception_logs": "miss",
+            "prompt_injection": "miss",
+            "route_service_contract": "hit",
+            "tls_verification_off": "miss"
+          },
+          "duplicates": 0,
+          "expected_total": 8,
+          "false_positive_examples": [],
+          "false_positives": 0,
+          "lenient_recall": 0.375,
+          "precision": 1.0,
+          "strict_recall": 0.375,
+          "total_findings": 3
+        },
+        {
+          "accepted_extras": 1,
+          "bug_status": {
+            "dept_scope_bypass": "hit",
+            "empty_in_clause": "miss",
+            "llm_call_no_timeout": "hit",
+            "mocked_tests_false_confidence": "miss",
+            "pii_in_exception_logs": "hit",
+            "prompt_injection": "miss",
+            "route_service_contract": "hit",
+            "tls_verification_off": "miss"
+          },
+          "duplicates": 1,
+          "expected_total": 8,
+          "false_positive_examples": [],
+          "false_positives": 0,
+          "lenient_recall": 0.5,
+          "precision": 0.8333333333333334,
+          "strict_recall": 0.5,
+          "total_findings": 6
+        }
+      ],
+      "runs": 10,
+      "strict_recall": 0.55,
+      "timings_ms_average": {
+        "context": 3,
+        "cross_file": 4776,
+        "graph": 22116,
+        "retrieval": 0,
+        "static_analysis": 3,
+        "total": 26899
+      }
+    }
+  },
+  "per_bug": {
+    "dept_scope_bypass": {
+      "found_rate": 0.9,
+      "hit_rate": 0.9
+    },
+    "empty_in_clause": {
+      "found_rate": 0.4,
+      "hit_rate": 0.4
+    },
+    "llm_call_no_timeout": {
+      "found_rate": 0.4,
+      "hit_rate": 0.4
+    },
+    "mocked_tests_false_confidence": {
+      "found_rate": 0.0,
+      "hit_rate": 0.0
+    },
+    "pii_in_exception_logs": {
+      "found_rate": 0.8,
+      "hit_rate": 0.8
+    },
+    "prompt_injection": {
+      "found_rate": 0.3,
+      "hit_rate": 0.3
+    },
+    "route_service_contract": {
+      "found_rate": 0.4,
+      "hit_rate": 0.4
+    },
+    "tls_verification_off": {
+      "found_rate": 0.3,
+      "hit_rate": 0.3
+    }
+  },
+  "pr_number": 8,
+  "precision": 0.93,
+  "repository": "kushkrrish/HR_RAG",
+  "retrieval": {
+    "candidate_chunks_per_run": 8.0,
+    "candidate_paths_union": [
+      "app/auth_utils.py",
+      "app/policy_audit_service.py",
+      "tests/test_policy_audit_service.py",
+      "tests/test_policy_preview_service.py"
+    ],
+    "relevance": {
+      "f1": null,
+      "mean_per_run": {
+        "f1": null,
+        "precision": null,
+        "recall": null
+      },
+      "precision": null,
+      "recall": null,
+      "relevant_paths": 0,
+      "relevant_retrieved": 0,
+      "retrieved_paths": 4
+    },
+    "relevance_note": "Add retrieval_relevant_paths to this case to calculate retrieval precision/recall.",
+    "selected_candidate_path_rate": 1.0,
+    "selected_chunks_per_run": 8.0,
+    "selected_reference_paths_union": [
+      "app/auth_utils.py",
+      "app/policy_audit_service.py",
+      "tests/test_policy_audit_service.py",
+      "tests/test_policy_preview_service.py"
+    ]
+  },
+  "retrieval_impact": {
+    "per_bug": {
+      "deltas": {
+        "dept_scope_bypass": -0.09999999999999998,
+        "empty_in_clause": -0.29999999999999993,
+        "llm_call_no_timeout": -0.09999999999999998,
+        "mocked_tests_false_confidence": 0.0,
+        "pii_in_exception_logs": 0.0,
+        "prompt_injection": 0.19999999999999998,
+        "route_service_contract": -0.4,
+        "tls_verification_off": -0.2
+      },
+      "improved": [
+        "prompt_injection"
+      ],
+      "regressed": [
+        "dept_scope_bypass",
+        "empty_in_clause",
+        "llm_call_no_timeout",
+        "route_service_contract",
+        "tls_verification_off"
+      ]
+    },
+    "precision_delta": 0.06380952380952387,
+    "strict_recall_delta": -0.11250000000000004
+  },
+  "retrieval_mode": "both",
+  "run_scores": [
+    {
+      "accepted_extras": 0,
+      "bug_status": {
+        "dept_scope_bypass": "hit",
+        "empty_in_clause": "miss",
+        "llm_call_no_timeout": "hit",
+        "mocked_tests_false_confidence": "miss",
+        "pii_in_exception_logs": "hit",
+        "prompt_injection": "miss",
+        "route_service_contract": "miss",
+        "tls_verification_off": "miss"
+      },
+      "duplicates": 1,
+      "expected_total": 8,
+      "false_positive_examples": [],
+      "false_positives": 0,
+      "lenient_recall": 0.375,
+      "precision": 0.75,
+      "strict_recall": 0.375,
+      "total_findings": 4
+    },
+    {
+      "accepted_extras": 1,
+      "bug_status": {
+        "dept_scope_bypass": "hit",
+        "empty_in_clause": "hit",
+        "llm_call_no_timeout": "miss",
+        "mocked_tests_false_confidence": "miss",
+        "pii_in_exception_logs": "miss",
+        "prompt_injection": "miss",
+        "route_service_contract": "hit",
+        "tls_verification_off": "hit"
+      },
+      "duplicates": 0,
+      "expected_total": 8,
+      "false_positive_examples": [],
+      "false_positives": 0,
+      "lenient_recall": 0.5,
+      "precision": 1.0,
+      "strict_recall": 0.5,
+      "total_findings": 5
+    },
+    {
+      "accepted_extras": 1,
+      "bug_status": {
+        "dept_scope_bypass": "hit",
+        "empty_in_clause": "hit",
+        "llm_call_no_timeout": "miss",
+        "mocked_tests_false_confidence": "miss",
+        "pii_in_exception_logs": "hit",
+        "prompt_injection": "miss",
+        "route_service_contract": "miss",
+        "tls_verification_off": "hit"
+      },
+      "duplicates": 0,
+      "expected_total": 8,
+      "false_positive_examples": [],
+      "false_positives": 0,
+      "lenient_recall": 0.5,
+      "precision": 1.0,
+      "strict_recall": 0.5,
+      "total_findings": 5
+    },
+    {
+      "accepted_extras": 1,
+      "bug_status": {
+        "dept_scope_bypass": "hit",
+        "empty_in_clause": "miss",
+        "llm_call_no_timeout": "hit",
+        "mocked_tests_false_confidence": "miss",
+        "pii_in_exception_logs": "hit",
+        "prompt_injection": "hit",
+        "route_service_contract": "hit",
+        "tls_verification_off": "miss"
+      },
+      "duplicates": 0,
+      "expected_total": 8,
+      "false_positive_examples": [],
+      "false_positives": 0,
+      "lenient_recall": 0.625,
+      "precision": 1.0,
+      "strict_recall": 0.625,
+      "total_findings": 6
+    },
+    {
+      "accepted_extras": 1,
+      "bug_status": {
+        "dept_scope_bypass": "hit",
+        "empty_in_clause": "hit",
+        "llm_call_no_timeout": "miss",
+        "mocked_tests_false_confidence": "miss",
+        "pii_in_exception_logs": "hit",
+        "prompt_injection": "miss",
+        "route_service_contract": "miss",
+        "tls_verification_off": "miss"
+      },
+      "duplicates": 0,
+      "expected_total": 8,
+      "false_positive_examples": [
+        {
+          "category": "empty_or_null",
+          "file_path": "app/utils/hr_access_filters.py",
+          "line_end": 2,
+          "line_start": 1,
+          "summary": "get_allowed_department_ids fails when department_ids is None"
+        }
+      ],
+      "false_positives": 1,
+      "lenient_recall": 0.375,
+      "precision": 0.8,
+      "strict_recall": 0.375,
+      "total_findings": 5
+    },
+    {
+      "accepted_extras": 1,
+      "bug_status": {
+        "dept_scope_bypass": "miss",
+        "empty_in_clause": "miss",
+        "llm_call_no_timeout": "miss",
+        "mocked_tests_false_confidence": "miss",
+        "pii_in_exception_logs": "hit",
+        "prompt_injection": "miss",
+        "route_service_contract": "hit",
+        "tls_verification_off": "miss"
+      },
+      "duplicates": 0,
+      "expected_total": 8,
+      "false_positive_examples": [
+        {
+          "category": "empty_or_null",
+          "file_path": "app/services/hr_compliance_service.py",
+          "line_end": 7,
+          "line_start": 5,
+          "summary": "SQL error when employee_ids is empty"
+        }
+      ],
+      "false_positives": 1,
+      "lenient_recall": 0.25,
+      "precision": 0.75,
+      "strict_recall": 0.25,
+      "total_findings": 4
+    },
+    {
+      "accepted_extras": 1,
+      "bug_status": {
+        "dept_scope_bypass": "hit",
+        "empty_in_clause": "hit",
+        "llm_call_no_timeout": "hit",
+        "mocked_tests_false_confidence": "miss",
+        "pii_in_exception_logs": "hit",
+        "prompt_injection": "miss",
+        "route_service_contract": "miss",
+        "tls_verification_off": "miss"
+      },
+      "duplicates": 0,
+      "expected_total": 8,
+      "false_positive_examples": [],
+      "false_positives": 0,
+      "lenient_recall": 0.5,
+      "precision": 1.0,
+      "strict_recall": 0.5,
+      "total_findings": 5
+    },
+    {
+      "accepted_extras": 1,
+      "bug_status": {
+        "dept_scope_bypass": "hit",
+        "empty_in_clause": "miss",
+        "llm_call_no_timeout": "miss",
+        "mocked_tests_false_confidence": "miss",
+        "pii_in_exception_logs": "hit",
+        "prompt_injection": "hit",
+        "route_service_contract": "hit",
+        "tls_verification_off": "miss"
+      },
+      "duplicates": 0,
+      "expected_total": 8,
+      "false_positive_examples": [],
+      "false_positives": 0,
+      "lenient_recall": 0.5,
+      "precision": 1.0,
+      "strict_recall": 0.5,
+      "total_findings": 5
+    },
+    {
+      "accepted_extras": 2,
+      "bug_status": {
+        "dept_scope_bypass": "hit",
+        "empty_in_clause": "miss",
+        "llm_call_no_timeout": "miss",
+        "mocked_tests_false_confidence": "miss",
+        "pii_in_exception_logs": "hit",
+        "prompt_injection": "hit",
+        "route_service_contract": "miss",
+        "tls_verification_off": "miss"
+      },
+      "duplicates": 0,
+      "expected_total": 8,
+      "false_positive_examples": [],
+      "false_positives": 0,
+      "lenient_recall": 0.375,
+      "precision": 1.0,
+      "strict_recall": 0.375,
+      "total_findings": 5
+    },
+    {
+      "accepted_extras": 1,
+      "bug_status": {
+        "dept_scope_bypass": "hit",
+        "empty_in_clause": "miss",
+        "llm_call_no_timeout": "hit",
+        "mocked_tests_false_confidence": "miss",
+        "pii_in_exception_logs": "miss",
+        "prompt_injection": "miss",
+        "route_service_contract": "miss",
+        "tls_verification_off": "hit"
+      },
+      "duplicates": 0,
+      "expected_total": 8,
+      "false_positive_examples": [],
+      "false_positives": 0,
+      "lenient_recall": 0.375,
+      "precision": 1.0,
+      "strict_recall": 0.375,
+      "total_findings": 4
+    }
+  ],
+  "runs": 10,
+  "strict_recall": 0.4375,
+  "timings_ms_average": {
+    "context": 2,
+    "cross_file": 4040,
+    "graph": 22045,
+    "retrieval": 87,
+    "static_analysis": 1,
+    "total": 26176
+  }
+}

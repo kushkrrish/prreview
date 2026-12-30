@@ -1,0 +1,380 @@
+{
+  "always_missed": [],
+  "case_id": "holdout-pr20-indirect-security",
+  "consistency": 1.0,
+  "duplicates_per_run": 0.0,
+  "false_positive_examples": [
+    {
+      "category": "concurrency",
+      "file_path": "app/services/leave_accrual.py",
+      "line_end": 10,
+      "line_start": 10,
+      "summary": "Mutable default list for audit_log"
+    },
+    {
+      "category": "other",
+      "file_path": "app/services/leave_accrual.py",
+      "line_end": 18,
+      "line_start": 16,
+      "summary": "Inverted leave cap condition"
+    },
+    {
+      "category": "other",
+      "file_path": "app/services/leave_accrual.py",
+      "line_end": 10,
+      "line_start": 10,
+      "summary": "Mutable default list leads to shared audit log"
+    },
+    {
+      "category": "other",
+      "file_path": "app/services/leave_accrual.py",
+      "line_end": 18,
+      "line_start": 17,
+      "summary": "Accrual cap check inverted, raises error when under cap"
+    },
+    {
+      "category": "concurrency",
+      "file_path": "app/services/leave_accrual.py",
+      "line_end": 11,
+      "line_start": 10,
+      "summary": "Mutable default list used for audit_log"
+    },
+    {
+      "category": "error_handling",
+      "file_path": "app/services/leave_accrual.py",
+      "line_end": 18,
+      "line_start": 16,
+      "summary": "Incorrect leave cap comparison"
+    }
+  ],
+  "false_positives_per_run": 2.0,
+  "flaky": [],
+  "head_sha": "b228bb5af33c22049e37ed13225f2b2a69c321ac",
+  "lenient_recall": 1.0,
+  "modes": {
+    "indexed": {
+      "always_missed": [],
+      "case_id": "holdout-pr20-indirect-security",
+      "consistency": 1.0,
+      "duplicates_per_run": 0.0,
+      "false_positive_examples": [
+        {
+          "category": "concurrency",
+          "file_path": "app/services/leave_accrual.py",
+          "line_end": 10,
+          "line_start": 10,
+          "summary": "Mutable default list for audit_log"
+        },
+        {
+          "category": "other",
+          "file_path": "app/services/leave_accrual.py",
+          "line_end": 18,
+          "line_start": 16,
+          "summary": "Inverted leave cap condition"
+        },
+        {
+          "category": "other",
+          "file_path": "app/services/leave_accrual.py",
+          "line_end": 10,
+          "line_start": 10,
+          "summary": "Mutable default list leads to shared audit log"
+        },
+        {
+          "category": "other",
+          "file_path": "app/services/leave_accrual.py",
+          "line_end": 18,
+          "line_start": 17,
+          "summary": "Accrual cap check inverted, raises error when under cap"
+        },
+        {
+          "category": "concurrency",
+          "file_path": "app/services/leave_accrual.py",
+          "line_end": 11,
+          "line_start": 10,
+          "summary": "Mutable default list used for audit_log"
+        },
+        {
+          "category": "error_handling",
+          "file_path": "app/services/leave_accrual.py",
+          "line_end": 18,
+          "line_start": 16,
+          "summary": "Incorrect leave cap comparison"
+        }
+      ],
+      "false_positives_per_run": 2.0,
+      "flaky": [],
+      "lenient_recall": 1.0,
+      "per_bug": {
+        "PR20-001": {
+          "found_rate": 1.0,
+          "hit_rate": 1.0
+        },
+        "PR20-002": {
+          "found_rate": 1.0,
+          "hit_rate": 1.0
+        }
+      },
+      "precision": 0.5,
+      "retrieval": {
+        "candidate_chunks_per_run": 0.0,
+        "candidate_paths_union": [],
+        "relevance": {
+          "f1": null,
+          "mean_per_run": {
+            "f1": null,
+            "precision": null,
+            "recall": null
+          },
+          "precision": null,
+          "recall": null,
+          "relevant_paths": 0,
+          "relevant_retrieved": 0,
+          "retrieved_paths": 0
+        },
+        "relevance_note": "Add retrieval_relevant_paths to this case to calculate retrieval precision/recall.",
+        "selected_candidate_path_rate": null,
+        "selected_chunks_per_run": 0.0,
+        "selected_reference_paths_union": []
+      },
+      "run_scores": [
+        {
+          "accepted_extras": 0,
+          "bug_status": {
+            "PR20-001": "hit",
+            "PR20-002": "hit"
+          },
+          "duplicates": 0,
+          "expected_total": 2,
+          "false_positive_examples": [
+            {
+              "category": "concurrency",
+              "file_path": "app/services/leave_accrual.py",
+              "line_end": 10,
+              "line_start": 10,
+              "summary": "Mutable default list for audit_log"
+            },
+            {
+              "category": "other",
+              "file_path": "app/services/leave_accrual.py",
+              "line_end": 18,
+              "line_start": 16,
+              "summary": "Inverted leave cap condition"
+            }
+          ],
+          "false_positives": 2,
+          "lenient_recall": 1.0,
+          "precision": 0.5,
+          "strict_recall": 1.0,
+          "total_findings": 4
+        },
+        {
+          "accepted_extras": 0,
+          "bug_status": {
+            "PR20-001": "hit",
+            "PR20-002": "hit"
+          },
+          "duplicates": 0,
+          "expected_total": 2,
+          "false_positive_examples": [
+            {
+              "category": "other",
+              "file_path": "app/services/leave_accrual.py",
+              "line_end": 10,
+              "line_start": 10,
+              "summary": "Mutable default list leads to shared audit log"
+            },
+            {
+              "category": "other",
+              "file_path": "app/services/leave_accrual.py",
+              "line_end": 18,
+              "line_start": 17,
+              "summary": "Accrual cap check inverted, raises error when under cap"
+            }
+          ],
+          "false_positives": 2,
+          "lenient_recall": 1.0,
+          "precision": 0.5,
+          "strict_recall": 1.0,
+          "total_findings": 4
+        },
+        {
+          "accepted_extras": 0,
+          "bug_status": {
+            "PR20-001": "hit",
+            "PR20-002": "hit"
+          },
+          "duplicates": 0,
+          "expected_total": 2,
+          "false_positive_examples": [
+            {
+              "category": "concurrency",
+              "file_path": "app/services/leave_accrual.py",
+              "line_end": 11,
+              "line_start": 10,
+              "summary": "Mutable default list used for audit_log"
+            },
+            {
+              "category": "error_handling",
+              "file_path": "app/services/leave_accrual.py",
+              "line_end": 18,
+              "line_start": 16,
+              "summary": "Incorrect leave cap comparison"
+            }
+          ],
+          "false_positives": 2,
+          "lenient_recall": 1.0,
+          "precision": 0.5,
+          "strict_recall": 1.0,
+          "total_findings": 4
+        }
+      ],
+      "runs": 3,
+      "strict_recall": 1.0,
+      "timings_ms_average": {
+        "context": 1,
+        "cross_file": 4472,
+        "graph": 19331,
+        "retrieval": 58,
+        "static_analysis": 1,
+        "total": 23864
+      }
+    }
+  },
+  "per_bug": {
+    "PR20-001": {
+      "found_rate": 1.0,
+      "hit_rate": 1.0
+    },
+    "PR20-002": {
+      "found_rate": 1.0,
+      "hit_rate": 1.0
+    }
+  },
+  "pr_number": 20,
+  "precision": 0.5,
+  "repository": "kushkrrish/HR_RAG",
+  "retrieval": {
+    "candidate_chunks_per_run": 0.0,
+    "candidate_paths_union": [],
+    "relevance": {
+      "f1": null,
+      "mean_per_run": {
+        "f1": null,
+        "precision": null,
+        "recall": null
+      },
+      "precision": null,
+      "recall": null,
+      "relevant_paths": 0,
+      "relevant_retrieved": 0,
+      "retrieved_paths": 0
+    },
+    "relevance_note": "Add retrieval_relevant_paths to this case to calculate retrieval precision/recall.",
+    "selected_candidate_path_rate": null,
+    "selected_chunks_per_run": 0.0,
+    "selected_reference_paths_union": []
+  },
+  "retrieval_mode": "indexed",
+  "run_scores": [
+    {
+      "accepted_extras": 0,
+      "bug_status": {
+        "PR20-001": "hit",
+        "PR20-002": "hit"
+      },
+      "duplicates": 0,
+      "expected_total": 2,
+      "false_positive_examples": [
+        {
+          "category": "concurrency",
+          "file_path": "app/services/leave_accrual.py",
+          "line_end": 10,
+          "line_start": 10,
+          "summary": "Mutable default list for audit_log"
+        },
+        {
+          "category": "other",
+          "file_path": "app/services/leave_accrual.py",
+          "line_end": 18,
+          "line_start": 16,
+          "summary": "Inverted leave cap condition"
+        }
+      ],
+      "false_positives": 2,
+      "lenient_recall": 1.0,
+      "precision": 0.5,
+      "strict_recall": 1.0,
+      "total_findings": 4
+    },
+    {
+      "accepted_extras": 0,
+      "bug_status": {
+        "PR20-001": "hit",
+        "PR20-002": "hit"
+      },
+      "duplicates": 0,
+      "expected_total": 2,
+      "false_positive_examples": [
+        {
+          "category": "other",
+          "file_path": "app/services/leave_accrual.py",
+          "line_end": 10,
+          "line_start": 10,
+          "summary": "Mutable default list leads to shared audit log"
+        },
+        {
+          "category": "other",
+          "file_path": "app/services/leave_accrual.py",
+          "line_end": 18,
+          "line_start": 17,
+          "summary": "Accrual cap check inverted, raises error when under cap"
+        }
+      ],
+      "false_positives": 2,
+      "lenient_recall": 1.0,
+      "precision": 0.5,
+      "strict_recall": 1.0,
+      "total_findings": 4
+    },
+    {
+      "accepted_extras": 0,
+      "bug_status": {
+        "PR20-001": "hit",
+        "PR20-002": "hit"
+      },
+      "duplicates": 0,
+      "expected_total": 2,
+      "false_positive_examples": [
+        {
+          "category": "concurrency",
+          "file_path": "app/services/leave_accrual.py",
+          "line_end": 11,
+          "line_start": 10,
+          "summary": "Mutable default list used for audit_log"
+        },
+        {
+          "category": "error_handling",
+          "file_path": "app/services/leave_accrual.py",
+          "line_end": 18,
+          "line_start": 16,
+          "summary": "Incorrect leave cap comparison"
+        }
+      ],
+      "false_positives": 2,
+      "lenient_recall": 1.0,
+      "precision": 0.5,
+      "strict_recall": 1.0,
+      "total_findings": 4
+    }
+  ],
+  "runs": 3,
+  "strict_recall": 1.0,
+  "timings_ms_average": {
+    "context": 1,
+    "cross_file": 4472,
+    "graph": 19331,
+    "retrieval": 58,
+    "static_analysis": 1,
+    "total": 23864
+  }
+}

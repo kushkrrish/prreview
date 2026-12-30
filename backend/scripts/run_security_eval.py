@@ -33,12 +33,13 @@ async def main() -> None:
         )],
         nonce="security-eval",
     )
-    print("Sending synthetic command-injection diff through the configured review providers...", flush=True)
-    findings = await review_security(context)
+    print("Sending synthetic command-injection diff through the configured OpenRouter model...", flush=True)
+    review = await review_security(context)
+    findings = review.findings
     print(f"findings={len(findings)}")
     if not findings:
         raise RuntimeError(
-            "Gemini returned no valid finding for the synthetic command-injection fixture"
+            "OpenRouter returned no valid finding for the synthetic command-injection fixture"
         )
     for finding in findings:
         print(f"{finding.severity} {finding.category} {finding.file_path}:{finding.line_start}")

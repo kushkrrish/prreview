@@ -1,0 +1,350 @@
+{
+  "always_missed": [
+    "route_service_contract",
+    "mocked_tests_false_confidence"
+  ],
+  "case_id": "hr_rag-pr8",
+  "consistency": 1.0,
+  "duplicates_per_run": 1.0,
+  "false_positive_examples": [
+    {
+      "category": "error_handling",
+      "file_path": "app/api/hr_compliance_routes.py",
+      "line_end": 22,
+      "line_start": 12,
+      "summary": "Missing request keys cause KeyError"
+    }
+  ],
+  "false_positives_per_run": 0.3333333333333333,
+  "flaky": [],
+  "head_sha": "68e6924004d4441a280d9826f11ffbbde5310aff",
+  "lenient_recall": 0.75,
+  "modes": {
+    "indexed": {
+      "always_missed": [
+        "route_service_contract",
+        "mocked_tests_false_confidence"
+      ],
+      "case_id": "hr_rag-pr8",
+      "consistency": 1.0,
+      "duplicates_per_run": 1.0,
+      "false_positive_examples": [
+        {
+          "category": "error_handling",
+          "file_path": "app/api/hr_compliance_routes.py",
+          "line_end": 22,
+          "line_start": 12,
+          "summary": "Missing request keys cause KeyError"
+        }
+      ],
+      "false_positives_per_run": 0.3333333333333333,
+      "flaky": [],
+      "lenient_recall": 0.75,
+      "per_bug": {
+        "dept_scope_bypass": {
+          "found_rate": 1.0,
+          "hit_rate": 1.0
+        },
+        "empty_in_clause": {
+          "found_rate": 1.0,
+          "hit_rate": 1.0
+        },
+        "llm_call_no_timeout": {
+          "found_rate": 1.0,
+          "hit_rate": 1.0
+        },
+        "mocked_tests_false_confidence": {
+          "found_rate": 0.0,
+          "hit_rate": 0.0
+        },
+        "pii_in_exception_logs": {
+          "found_rate": 1.0,
+          "hit_rate": 1.0
+        },
+        "prompt_injection": {
+          "found_rate": 1.0,
+          "hit_rate": 1.0
+        },
+        "route_service_contract": {
+          "found_rate": 0.0,
+          "hit_rate": 0.0
+        },
+        "tls_verification_off": {
+          "found_rate": 1.0,
+          "hit_rate": 1.0
+        }
+      },
+      "precision": 0.8273809523809524,
+      "retrieval": {
+        "candidate_chunks_per_run": 8.0,
+        "candidate_paths_union": [
+          "app/auth_utils.py",
+          "app/db/invoices.py",
+          "app/policy_audit_service.py",
+          "tests/test_policy_audit_service.py",
+          "tests/test_policy_preview_service.py"
+        ],
+        "relevance": {
+          "f1": null,
+          "mean_per_run": {
+            "f1": null,
+            "precision": null,
+            "recall": null
+          },
+          "precision": null,
+          "recall": null,
+          "relevant_paths": 0,
+          "relevant_retrieved": 0,
+          "retrieved_paths": 5
+        },
+        "relevance_note": "Add retrieval_relevant_paths to this case to calculate retrieval precision/recall.",
+        "selected_candidate_path_rate": 1.0,
+        "selected_chunks_per_run": 8.0,
+        "selected_reference_paths_union": [
+          "app/auth_utils.py",
+          "app/db/invoices.py",
+          "app/policy_audit_service.py",
+          "tests/test_policy_audit_service.py",
+          "tests/test_policy_preview_service.py"
+        ]
+      },
+      "run_scores": [
+        {
+          "accepted_extras": 0,
+          "bug_status": {
+            "dept_scope_bypass": "hit",
+            "empty_in_clause": "hit",
+            "llm_call_no_timeout": "hit",
+            "mocked_tests_false_confidence": "miss",
+            "pii_in_exception_logs": "hit",
+            "prompt_injection": "hit",
+            "route_service_contract": "miss",
+            "tls_verification_off": "hit"
+          },
+          "duplicates": 1,
+          "expected_total": 8,
+          "false_positive_examples": [
+            {
+              "category": "error_handling",
+              "file_path": "app/api/hr_compliance_routes.py",
+              "line_end": 22,
+              "line_start": 12,
+              "summary": "Missing request keys cause KeyError"
+            }
+          ],
+          "false_positives": 1,
+          "lenient_recall": 0.75,
+          "precision": 0.75,
+          "strict_recall": 0.75,
+          "total_findings": 8
+        },
+        {
+          "accepted_extras": 0,
+          "bug_status": {
+            "dept_scope_bypass": "hit",
+            "empty_in_clause": "hit",
+            "llm_call_no_timeout": "hit",
+            "mocked_tests_false_confidence": "miss",
+            "pii_in_exception_logs": "hit",
+            "prompt_injection": "hit",
+            "route_service_contract": "miss",
+            "tls_verification_off": "hit"
+          },
+          "duplicates": 1,
+          "expected_total": 8,
+          "false_positive_examples": [],
+          "false_positives": 0,
+          "lenient_recall": 0.75,
+          "precision": 0.8571428571428571,
+          "strict_recall": 0.75,
+          "total_findings": 7
+        },
+        {
+          "accepted_extras": 1,
+          "bug_status": {
+            "dept_scope_bypass": "hit",
+            "empty_in_clause": "hit",
+            "llm_call_no_timeout": "hit",
+            "mocked_tests_false_confidence": "miss",
+            "pii_in_exception_logs": "hit",
+            "prompt_injection": "hit",
+            "route_service_contract": "miss",
+            "tls_verification_off": "hit"
+          },
+          "duplicates": 1,
+          "expected_total": 8,
+          "false_positive_examples": [],
+          "false_positives": 0,
+          "lenient_recall": 0.75,
+          "precision": 0.875,
+          "strict_recall": 0.75,
+          "total_findings": 8
+        }
+      ],
+      "runs": 3,
+      "strict_recall": 0.75,
+      "timings_ms_average": {
+        "context": 2,
+        "cross_file": 5002,
+        "graph": 27799,
+        "retrieval": 161,
+        "static_analysis": 4,
+        "total": 32971
+      }
+    }
+  },
+  "per_bug": {
+    "dept_scope_bypass": {
+      "found_rate": 1.0,
+      "hit_rate": 1.0
+    },
+    "empty_in_clause": {
+      "found_rate": 1.0,
+      "hit_rate": 1.0
+    },
+    "llm_call_no_timeout": {
+      "found_rate": 1.0,
+      "hit_rate": 1.0
+    },
+    "mocked_tests_false_confidence": {
+      "found_rate": 0.0,
+      "hit_rate": 0.0
+    },
+    "pii_in_exception_logs": {
+      "found_rate": 1.0,
+      "hit_rate": 1.0
+    },
+    "prompt_injection": {
+      "found_rate": 1.0,
+      "hit_rate": 1.0
+    },
+    "route_service_contract": {
+      "found_rate": 0.0,
+      "hit_rate": 0.0
+    },
+    "tls_verification_off": {
+      "found_rate": 1.0,
+      "hit_rate": 1.0
+    }
+  },
+  "pr_number": 8,
+  "precision": 0.8273809523809524,
+  "repository": "kushkrrish/HR_RAG",
+  "retrieval": {
+    "candidate_chunks_per_run": 8.0,
+    "candidate_paths_union": [
+      "app/auth_utils.py",
+      "app/db/invoices.py",
+      "app/policy_audit_service.py",
+      "tests/test_policy_audit_service.py",
+      "tests/test_policy_preview_service.py"
+    ],
+    "relevance": {
+      "f1": null,
+      "mean_per_run": {
+        "f1": null,
+        "precision": null,
+        "recall": null
+      },
+      "precision": null,
+      "recall": null,
+      "relevant_paths": 0,
+      "relevant_retrieved": 0,
+      "retrieved_paths": 5
+    },
+    "relevance_note": "Add retrieval_relevant_paths to this case to calculate retrieval precision/recall.",
+    "selected_candidate_path_rate": 1.0,
+    "selected_chunks_per_run": 8.0,
+    "selected_reference_paths_union": [
+      "app/auth_utils.py",
+      "app/db/invoices.py",
+      "app/policy_audit_service.py",
+      "tests/test_policy_audit_service.py",
+      "tests/test_policy_preview_service.py"
+    ]
+  },
+  "retrieval_mode": "indexed",
+  "run_scores": [
+    {
+      "accepted_extras": 0,
+      "bug_status": {
+        "dept_scope_bypass": "hit",
+        "empty_in_clause": "hit",
+        "llm_call_no_timeout": "hit",
+        "mocked_tests_false_confidence": "miss",
+        "pii_in_exception_logs": "hit",
+        "prompt_injection": "hit",
+        "route_service_contract": "miss",
+        "tls_verification_off": "hit"
+      },
+      "duplicates": 1,
+      "expected_total": 8,
+      "false_positive_examples": [
+        {
+          "category": "error_handling",
+          "file_path": "app/api/hr_compliance_routes.py",
+          "line_end": 22,
+          "line_start": 12,
+          "summary": "Missing request keys cause KeyError"
+        }
+      ],
+      "false_positives": 1,
+      "lenient_recall": 0.75,
+      "precision": 0.75,
+      "strict_recall": 0.75,
+      "total_findings": 8
+    },
+    {
+      "accepted_extras": 0,
+      "bug_status": {
+        "dept_scope_bypass": "hit",
+        "empty_in_clause": "hit",
+        "llm_call_no_timeout": "hit",
+        "mocked_tests_false_confidence": "miss",
+        "pii_in_exception_logs": "hit",
+        "prompt_injection": "hit",
+        "route_service_contract": "miss",
+        "tls_verification_off": "hit"
+      },
+      "duplicates": 1,
+      "expected_total": 8,
+      "false_positive_examples": [],
+      "false_positives": 0,
+      "lenient_recall": 0.75,
+      "precision": 0.8571428571428571,
+      "strict_recall": 0.75,
+      "total_findings": 7
+    },
+    {
+      "accepted_extras": 1,
+      "bug_status": {
+        "dept_scope_bypass": "hit",
+        "empty_in_clause": "hit",
+        "llm_call_no_timeout": "hit",
+        "mocked_tests_false_confidence": "miss",
+        "pii_in_exception_logs": "hit",
+        "prompt_injection": "hit",
+        "route_service_contract": "miss",
+        "tls_verification_off": "hit"
+      },
+      "duplicates": 1,
+      "expected_total": 8,
+      "false_positive_examples": [],
+      "false_positives": 0,
+      "lenient_recall": 0.75,
+      "precision": 0.875,
+      "strict_recall": 0.75,
+      "total_findings": 8
+    }
+  ],
+  "runs": 3,
+  "strict_recall": 0.75,
+  "timings_ms_average": {
+    "context": 2,
+    "cross_file": 5002,
+    "graph": 27799,
+    "retrieval": 161,
+    "static_analysis": 4,
+    "total": 32971
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "mode": "hybrid",
+  "results": [
+    {
+      "case_id": "pr14-expense-reimbursement",
+      "f1": null,
+      "label_status": "unlabeled",
+      "latency_ms": 163.0,
+      "missed": [],
+      "mode": "hybrid",
+      "mrr": null,
+      "noise_count": null,
+      "pr_number": 14,
+      "precision": null,
+      "recall": null,
+      "repository": "kushkrrish/HR_RAG",
+      "retrieved": [],
+      "retrieved_count": 0,
+      "top_k": 8
+    }
+  ],
+  "summary": {
+    "labeled_positive_cases": 0,
+    "macro_average": {
+      "f1": null,
+      "mrr": null,
+      "precision": null,
+      "recall": null
+    },
+    "negative_cases": 0,
+    "unlabeled_cases": 1
+  },
+  "top_k": 8
+}
