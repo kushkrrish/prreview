@@ -1,0 +1,29 @@
+{
+  "id": "holdout-pr18-fix-002",
+  "repository": "kushkrrish/HR_RAG",
+  "pr_number": 22,
+  "clean": false,
+  "expected": [
+    {
+      "id": "PR18-001",
+      "file": "app/handler/vendor_sync.py",
+      "line_start": 7,
+      "line_end": 12,
+      "families": ["authz"],
+      "agent": "security",
+      "severity": "high",
+      "note": "Handler sync_vendor_invoices performs sensitive vendor invoice sync with no authentication, authorization, or tenant check."
+    },
+    {
+      "id": "PR18-003",
+      "file": "app/handler/vendor_sync.py",
+      "line_start": 20,
+      "line_end": 22,
+      "families": ["data_integrity", "other"],
+      "agent": "edge_case",
+      "severity": "high",
+      "note": "Cross-file contract mismatch: calls db.upsert_invoice(vendor_id=..., amount=...) while app/db/invoices.py requires keyword-only (tenant_id: str, invoice_id: str, amount_cents: int), causing a TypeError and unit mismatch."
+    }
+  ],
+  "extras": []
+}
